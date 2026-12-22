@@ -214,7 +214,8 @@ h1{font-size:clamp(54px,17vw,104px)}
 /* الجوال */
 img{height:auto}
 html,main,.foot{overflow-x:clip}
-#ro{position:absolute;z-index:1;top:0;overflow:hidden;pointer-events:none}#ro i{display:block;height:100%;background:var(--o);border-radius:0 0 99px 99px;transform:translateY(-101%);will-change:transform}
+#ro{position:absolute;z-index:1;overflow:clip;pointer-events:none}#ro b{position:absolute;inset:-300vh 0 0}#ro i{display:block;position:sticky;top:calc(62vh - 300vh);height:300vh;background:var(--o);border-radius:0 0 99px 99px}
+.sk.go #cord{-webkit-mask:none;mask:none}
 .hero.off .ridge{animation-play-state:paused}
 .logos{--mh:92}.logos img{width:min(100%,var(--mh)*var(--r)*1px,var(--w)*1px);max-height:none;aspect-ratio:var(--r)}
 .dock{display:none}
@@ -231,7 +232,6 @@ body{font-size:18px;line-height:1.7;-webkit-tap-highlight-color:#f6851f33}
 .un img+img{border:0;padding:0}
 .fm{position:absolute;left:4px;bottom:0;width:112px;height:190px}.fm .lg{height:100%;bottom:-8px}
 #fa{width:720px;height:720px;top:42%;-webkit-mask:radial-gradient(#000 20%,#0000 31%);mask:radial-gradient(#000 20%,#0000 31%)}
-.acts{flex-wrap:nowrap;gap:10px;max-width:440px}.acts .btn{flex:1;justify-content:center;padding:4px 8px;font-size:17px;white-space:nowrap}
 .about,.ch{padding-inline:66px 20px;padding-block:68px}.about{padding-top:176px}
 .tab{inset-inline-start:-40px;width:42px;margin-inline:-21px;font-size:25px;border-radius:14px}
 .goals{gap:24px;margin-top:40px}.goals h3{font-size:25px}
@@ -255,7 +255,20 @@ body{font-size:18px;line-height:1.7;-webkit-tap-highlight-color:#f6851f33}
 .dock .yr:not(.on){transform:translateY(100%);visibility:hidden;transition:transform .28s,visibility 0s .28s}
 .dock .yr{z-index:-1}
 }
-@media(max-width:350px){.dock{font-size:13.5px}.dock .ma{padding-inline:4px}.dock .ma a{padding-inline:3px}.acts .btn{font-size:15px}.fm{width:92px;height:156px;left:0}.un img{width:166px}}
+@media(max-width:350px){.dock{font-size:13.5px}.dock .ma{padding-inline:4px}.dock .ma a{padding-inline:3px}.fm{width:92px;height:156px;left:0}.un img{width:166px}}
+/* روابط الواجهة: الخط نفسه يمشي أو يصير صوتًا */
+.acts{gap:22px 46px;align-items:flex-start}
+.go{display:block;text-decoration:none;color:var(--n);font:800 27px/1.4 var(--head);white-space:nowrap}
+.go svg{display:block;width:100%;height:52px;overflow:visible;margin-top:2px}
+.go path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.1;animation:dr1 1s .25s ease-out backwards}
+.go path+path{animation-delay:1.05s;animation-duration:.35s}
+.go:hover path{animation:dr2 .8s ease-out}.go:hover path+path{animation-delay:0s}
+@keyframes dr1{from{stroke-dashoffset:1.05}}@keyframes dr2{from{stroke-dashoffset:1.05}}
+#go{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;position:relative;margin-top:44px;font:700 38px/1.5 Pen,var(--head);color:var(--n)}#go svg{width:100%;height:auto}
+#go:focus-visible{outline:3px solid var(--n);outline-offset:8px;border-radius:8px}#go:hover{color:#fff}
+.arr{gap:18px}.arr button{width:56px;height:48px;border-radius:0;background:none;color:var(--n)}.arr svg{width:46px;height:28px;stroke-width:5}.arr button:hover{color:#cf5f00}
+.rail button[aria-pressed=true]::after{content:none}.rail button{transition:translate .25s,scale .25s}.rail button:not([aria-pressed=true]){scale:.92}
+@media(max-width:820px){.acts{gap:18px 34px;flex-wrap:nowrap}.go{font-size:clamp(18px,5.6vw,25px)}.go svg{height:auto}#go{font-size:32px;margin-top:34px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.draw path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -268,13 +281,13 @@ body{font-size:18px;line-height:1.7;-webkit-tap-highlight-color:#f6851f33}
   <div class="w say">
     <h1><span>نروي <em>قصة</em></span><span>تترك <em>بصمة</em></span></h1>
     <p>النادي الأول في جامعة الأمير سلطان المتخصص بصناعة المحتوى وتقديمه. من الطلاب للطلاب.</p>
-    <div class="acts"><a class="btn" href="#journey">امشِ مع القصة</a><a class="btn b" href="#podcast">اسمع البودكاست</a></div>
+    <div class="acts"><a class="go" href="#journey">امشِ مع القصة<svg viewBox="0 0 200 52" aria-hidden="true"><path pathLength="1" d="M196 8H48C26 8 20 14 20 26V46"/><path pathLength="1" d="M9 36L20 47L31 36"/></svg></a><a class="go" href="#podcast">اسمع البودكاست<svg viewBox="0 0 200 52" aria-hidden="true"><path pathLength="1" d="M196 14H158C150 14 150 4 144 4S138 26 132 26S125 -2 118 -2S110 36 102 36S94 0 87 0S80 25 73 25S66 6 60 6S54 14 46 14H4"/></svg></a></div>
   </div>
 </div>
 
 <main>
 <div class="story" id="story">
-<svg id="thread" aria-hidden="true"><path class="trk"/><path class="run"/></svg><div id="ro" aria-hidden="true"><i></i></div>
+<svg id="thread" aria-hidden="true"><path class="trk"/><path class="run"/></svg><div id="ro" aria-hidden="true"><b><i></i></b></div>
 
 <section class="about" id="about"><div>
   <p class="big">نحن نادي <b>روّاد سلطان</b>. نؤمن بأن كل فكرة في عقولنا خطوة نحو تحقيق المستقبل، ونتعهد بأن نكون <b>صوتًا للشباب</b>، نلهمهم ليكونوا قادة الغد.</p>
@@ -287,25 +300,25 @@ body{font-size:18px;line-height:1.7;-webkit-tap-highlight-color:#f6851f33}
 
 <section class="ch" id="journey" style="--bg:#013047;--fg:#fff;--ac:#f6851f"><div class="in"><span class="tab" data-y="٢٠٢١"></span>
   <div class="two"><div class="tx"><p class="kind">بودكاست روّاد سلطان</p><h2>البداية صوت</h2><p>في ٢٣ فبراير ٢٠٢١ نُشرت أول حلقة. بودكاست من جامعة الأمير سلطان بالرياض، يهتم بإلهام الشباب وتطويرهم ليصبحوا قادة الغد.</p></div>
-  <div class="pix"><img class="bigp" src="img/mic.jpg" width="1000" height="562" loading="lazy" decoding="async" alt="مايك التسجيل في استديو روّاد"><div class="po over" style="--r:-6deg;--s:210px;--a:4/3"><img src="img/studio.jpg" width="1000" height="564" loading="lazy" decoding="async" alt="تسجيل حلقة"></div></div></div>
+  <div class="pix"><img class="bigp" src="img/mic.jpg" width="1000" height="562" alt="مايك التسجيل في استديو روّاد"><div class="po over" style="--r:-6deg;--s:210px;--a:4/3"><img src="img/studio.jpg" width="1000" height="564" alt="تسجيل حلقة"></div></div></div>
 </div></section>
 
 <section class="ch l" style="--bg:#9db9d8;--fg:#14284a;--ac:#17396f"><div class="in"><span class="tab" data-y="٢٠٢٢"></span>
   <div class="two"><div class="tx"><p class="kind">مؤتمر حكايا روّاد، النسخة الأولى</p><h2>الأفضل لم يأتِ بعد</h2><p>استضفنا شخصيات قيادية بارزة، ودار الحديث حول مشاركة الشباب الفعّالة في المجتمع، وكيف تبني الأفكار المتبادلة مستقبلًا أفضل.</p></div>
-  <div class="pix stack"><div class="po" style="--s:236px;--r:-5deg;--a:3/4"><img src="img/h1-speaker.jpg" width="223" height="439" loading="lazy" decoding="async" alt="متحدثة على مسرح حكايا روّاد ٢٠٢٢"></div><div class="po" style="--s:290px;--r:4deg;--a:4/3"><img src="img/h1-stage.jpg" width="448" height="204" loading="lazy" decoding="async" alt="مسرح حكايا روّاد في الهواء الطلق ليلًا"></div></div></div>
+  <div class="pix stack"><div class="po" style="--s:236px;--r:-5deg;--a:3/4"><img src="img/h1-speaker.jpg" width="223" height="439" alt="متحدثة على مسرح حكايا روّاد ٢٠٢٢"></div><div class="po" style="--s:290px;--r:4deg;--a:4/3"><img src="img/h1-stage.jpg" width="448" height="204" alt="مسرح حكايا روّاد في الهواء الطلق ليلًا"></div></div></div>
 </div></section>
 
 <section class="ch" style="--bg:#0c7f74;--fg:#fff"><div class="in"><span class="tab" data-y="٢٠٢٣"></span>
-  <div class="two"><div class="tx"><img class="badge" src="img/hakaya2.webp" width="193" height="190" loading="lazy" decoding="async" alt="شعار حكايا روّاد"><p class="kind">مؤتمر حكايا روّاد، النسخة الثانية</p><h2>خطوة بخطوة</h2><p>قصص من شخصيات استثنائية عن خطواتهم في سلّم الحياة، والعثرات التي واجهوها، وكيف تجاوزوها ليصلوا إلى أهدافهم.</p></div>
-  <div class="pix"><img class="bigp" src="img/h2-speaker.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="متحدث على مسرح حكايا روّاد ٢٠٢٣"><div class="po over e" style="--r:5deg;--s:220px;--a:4/3"><img src="img/h2-podcast.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="ركن تسجيل البودكاست في المؤتمر"></div></div></div>
+  <div class="two"><div class="tx"><img class="badge" src="img/hakaya2.webp" width="193" height="190" alt="شعار حكايا روّاد"><p class="kind">مؤتمر حكايا روّاد، النسخة الثانية</p><h2>خطوة بخطوة</h2><p>قصص من شخصيات استثنائية عن خطواتهم في سلّم الحياة، والعثرات التي واجهوها، وكيف تجاوزوها ليصلوا إلى أهدافهم.</p></div>
+  <div class="pix"><img class="bigp" src="img/h2-speaker.jpg" width="1000" height="667" alt="متحدث على مسرح حكايا روّاد ٢٠٢٣"><div class="po over e" style="--r:5deg;--s:220px;--a:4/3"><img src="img/h2-podcast.jpg" width="1000" height="667" alt="ركن تسجيل البودكاست في المؤتمر"></div></div></div>
 </div></section>
 
 <section class="ch l" style="--bg:#f3dfc3;--fg:#3a1712;--ac:#c4161c"><div class="in"><span class="tab" data-y="٢٠٢٣"></span>
   <div class="two"><div class="tx"><p class="kind" dir="ltr" style="text-align:right">TEDxPrinceSultanU</p><h2>قصصنا مستقبلنا</h2><p>أول نسخة نقيمها من تيدكس. متحدثون استثنائيون شاركوا قصصهم وأفكارهم، لتكون كل قصة تُروى اليوم مستقبلًا نحتفي به غدًا.</p>
     <ul class="who"><li>مشاعل الشميمري</li><li>إبراهيم المعجل</li><li>لبنى الخميس</li><li>سارة العبدالكريم</li></ul><p class="tedx" dir="ltr" style="text-align:right">x = independently organized TED event</p></div>
-  <div class="pix stack"><div class="po" style="--s:216px;--r:-6deg"><img src="img/t1-poster.jpg" width="206" height="208" loading="lazy" decoding="async" alt="بوستر قصصنا مستقبلنا"></div><div class="po" style="--s:300px;--r:3deg;--a:3/2"><img src="img/t1-stage.jpg" width="370" height="204" loading="lazy" decoding="async" alt="متحدث على مسرح تيدكس ٢٠٢٣"></div></div></div>
+  <div class="pix stack"><div class="po" style="--s:216px;--r:-6deg"><img src="img/t1-poster.jpg" width="206" height="208" alt="بوستر قصصنا مستقبلنا"></div><div class="po" style="--s:300px;--r:3deg;--a:3/2"><img src="img/t1-stage.jpg" width="370" height="204" alt="متحدث على مسرح تيدكس ٢٠٢٣"></div></div></div>
   <div class="meets">
-    <div class="meet"><div class="po" style="--r:4deg;--a:4/5"><img src="img/l-lamps.jpg" width="270" height="480" loading="lazy" decoding="async" alt="مصابيح مضاءة في لقاء لبنى الخميس"></div><div><h3>لقاء أ. لبنى الخميس</h3><p>حديث عن قلق الفوات وهوس الكمال، وتجربتها الشخصية في مواجهتهما.</p></div></div>
+    <div class="meet"><div class="po" style="--r:4deg;--a:4/5"><img src="img/l-lamps.jpg" width="270" height="480" alt="مصابيح مضاءة في لقاء لبنى الخميس"></div><div><h3>لقاء أ. لبنى الخميس</h3><p>حديث عن قلق الفوات وهوس الكمال، وتجربتها الشخصية في مواجهتهما.</p></div></div>
     <div><h3 style="font-size:28px">أنت بطل قصتك</h3><p style="max-width:40em">في ٤ أكتوبر ٢٠٢٣ التقينا بأبطال حوّلوا هواياتهم إلى قصص، وجرّب الحضور هوايات مختلفة قدّمتها منصة «هاوي».</p></div>
   </div>
 </div></section>
@@ -313,20 +326,20 @@ body{font-size:18px;line-height:1.7;-webkit-tap-highlight-color:#f6851f33}
 <section class="ch" style="--bg:#121216;--fg:#fff;--ac:#ff2b3f"><div class="in"><span class="tab" data-y="٢٠٢٤"></span>
   <div class="two"><div class="tx"><p class="kind" dir="ltr" style="text-align:right">TEDxPrinceSultanU</p><h2>ما بين</h2><p>النسخة الثانية. عن أثر خياراتنا، الصغيرة والمصيرية، وما تفتحه لنا من مساحات جديدة.</p>
     <ul class="who"><li>عبدالعزيز الراجحي</li><li>سمية السليمان</li><li>سلوى الهزّاع</li></ul><p class="tedx" dir="ltr" style="text-align:right">x = independently organized TED event</p></div>
-  <div class="pix"><img class="bigp" src="img/t2-speaker.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="متحدثة في تيدكس ٢٠٢٤"><div class="po over" style="--r:-5deg;--s:176px"><img src="img/mabayn.webp" width="620" height="600" loading="lazy" decoding="async" alt="شعار ما بين" style="object-fit:contain"></div></div></div>
+  <div class="pix"><img class="bigp" src="img/t2-speaker.jpg" width="1000" height="667" alt="متحدثة في تيدكس ٢٠٢٤"><div class="po over" style="--r:-5deg;--s:176px"><img src="img/mabayn.webp" width="620" height="600" alt="شعار ما بين" style="object-fit:contain"></div></div></div>
 </div></section>
 
 <section class="ch l" style="--bg:#cfe9df;--fg:#0b3d38;--ac:#0c7f74"><div class="in"><span class="tab" data-y="٢٠٢٤"></span>
-  <div class="two"><div class="tx"><img class="badge" src="img/hakaya3.webp" width="222" height="218" loading="lazy" decoding="async" alt="شعار حكايا روّاد رواسي"><p class="kind">مؤتمر حكايا روّاد، النسخة الثالثة</p><h2>رواسي</h2><p>احتفاء بصنّاع التغيير الذين تركوا بصمتهم في مجالاتهم، وأنشطة تفاعلية تساعد الشباب على صياغة أهدافهم وتحويلها إلى إنجازات.</p></div>
-  <div class="pix stack"><div class="po" style="--s:330px;--r:-4deg;--a:3/2"><img src="img/h3-speaker.jpg" width="351" height="227" loading="lazy" decoding="async" alt="متحدث على مسرح حكايا روّاد رواسي"></div><div class="po" style="--s:220px;--r:5deg;--a:4/5"><img src="img/h3-carpet.jpg" width="234" height="272" loading="lazy" decoding="async" alt="السجادة المؤدية إلى المسرح"></div></div></div>
-  <div class="meets"><div class="meet"><div class="po" style="--r:-4deg"><img src="img/d-talk.jpg" width="202" height="173" loading="lazy" decoding="async" alt="حوار مشهور الدبيان على المسرح"></div><div><h3>لقاء أ. مشهور الدبيان</h3><p>المستثمر ومقدّم بودكاست «سوالف بزنس» مع طلبة الجامعة، عن الاستثمار والتجارب خارج دائرة الراحة.</p></div></div></div>
+  <div class="two"><div class="tx"><img class="badge" src="img/hakaya3.webp" width="222" height="218" alt="شعار حكايا روّاد رواسي"><p class="kind">مؤتمر حكايا روّاد، النسخة الثالثة</p><h2>رواسي</h2><p>احتفاء بصنّاع التغيير الذين تركوا بصمتهم في مجالاتهم، وأنشطة تفاعلية تساعد الشباب على صياغة أهدافهم وتحويلها إلى إنجازات.</p></div>
+  <div class="pix stack"><div class="po" style="--s:330px;--r:-4deg;--a:3/2"><img src="img/h3-speaker.jpg" width="351" height="227" alt="متحدث على مسرح حكايا روّاد رواسي"></div><div class="po" style="--s:220px;--r:5deg;--a:4/5"><img src="img/h3-carpet.jpg" width="234" height="272" alt="السجادة المؤدية إلى المسرح"></div></div></div>
+  <div class="meets"><div class="meet"><div class="po" style="--r:-4deg"><img src="img/d-talk.jpg" width="202" height="173" alt="حوار مشهور الدبيان على المسرح"></div><div><h3>لقاء أ. مشهور الدبيان</h3><p>المستثمر ومقدّم بودكاست «سوالف بزنس» مع طلبة الجامعة، عن الاستثمار والتجارب خارج دائرة الراحة.</p></div></div></div>
 </div></section>
 
 <section class="ch" style="--bg:#1f232b;--fg:#fff;--ac:#ff5340"><div class="in"><span class="tab" data-y="٢٠٢٥"></span>
   <div class="two"><div class="tx"><p class="kind" dir="ltr" style="text-align:right">TEDxPrinceSultanU</p><h2>أما بعد</h2><p>النسخة الثالثة، في ١٩ أبريل ٢٠٢٥. عمّا يأتي بعد النجاح، وكيف تنطلق البدايات الجديدة من النهايات.</p>
     <ul class="who"><li>عبدالعزيز الهديان</li><li>فهد التميمي</li><li>فدى الحصان</li><li>ناصر الجميعة</li></ul><p class="tedx" dir="ltr" style="text-align:right">x = independently organized TED event</p></div>
-  <div class="pix"><img class="bigp" src="img/t3-carpet.jpg" width="1000" height="562" loading="lazy" decoding="async" alt="السجادة الحمراء في تيدكس ٢٠٢٥"><div class="po over" style="--r:-6deg;--s:240px;--a:16/9"><img src="img/t3-night.jpg" width="1000" height="562" loading="lazy" decoding="async" alt="مسرح أما بعد والجمهور"></div></div></div>
-  <div class="meets"><div class="meet"><div class="po" style="--r:4deg"><img src="img/a-talk.jpg" width="351" height="324" loading="lazy" decoding="async" alt="لقاء د. أفنان الغامدي"></div><div><h3>لقاء د. أفنان الغامدي</h3><p>ضمن حملة «النفس والعقل والجسد» في اليوم العالمي للصحة النفسية: «الصحة النفسية رزق من الله، ولكن إذا لم تسعَ لها لن تجدها».</p></div></div></div>
+  <div class="pix"><img class="bigp" src="img/t3-carpet.jpg" width="1000" height="562" alt="السجادة الحمراء في تيدكس ٢٠٢٥"><div class="po over" style="--r:-6deg;--s:240px;--a:16/9"><img src="img/t3-night.jpg" width="1000" height="562" alt="مسرح أما بعد والجمهور"></div></div></div>
+  <div class="meets"><div class="meet"><div class="po" style="--r:4deg"><img src="img/a-talk.jpg" width="351" height="324" alt="لقاء د. أفنان الغامدي"></div><div><h3>لقاء د. أفنان الغامدي</h3><p>ضمن حملة «النفس والعقل والجسد» في اليوم العالمي للصحة النفسية: «الصحة النفسية رزق من الله، ولكن إذا لم تسعَ لها لن تجدها».</p></div></div></div>
 </div></section>
 
 <section class="ch l" style="--bg:#f3e5bc;--fg:#4a2c50;--ac:#84588a"><div class="in"><span class="tab" data-y="٢٠٢٦"></span>
@@ -337,7 +350,7 @@ body{font-size:18px;line-height:1.7;-webkit-tap-highlight-color:#f6851f33}
 <section class="ch" style="--bg:#3b0f1b;--fg:#fff;--ac:#f1e6c8"><div class="in"><span class="tab" data-y="٢٠٢٦"></span>
   <div class="two"><div class="tx"><p class="kind" dir="ltr" style="text-align:right">TEDxPrinceSultanU</p><h2>بصـــيرة</h2><p>«ليست الرؤية أن تُبصر، بل أن تفهم ما تبصر». النسخة الرابعة، في ١٨ أبريل ٢٠٢٦ بمبنى ١٠٤.</p>
     <ul class="who"><li>د. مزنة العمير</li><li>أ. محمد الموسى</li><li>أ. شهد العقيلي</li><li>م. مشاري الجويرة</li></ul><p class="tedx" dir="ltr" style="text-align:right">x = independently organized TED event</p></div>
-  <div class="pix"><img class="comp" id="comp" src="img/basira.webp" width="630" height="640" loading="lazy" decoding="async" alt="بوصلة بصيرة على شكل حرف X"></div></div>
+  <div class="pix"><img class="comp" id="comp" src="img/basira.webp" width="630" height="640" alt="بوصلة بصيرة على شكل حرف X"></div></div>
 </div></section>
 
 <section class="ch l" style="--bg:#fdb614;--fg:#013047"><div class="in"><span class="tab" data-y="٢٠٢٧" style="background:var(--n)"></span>
@@ -360,7 +373,7 @@ body{font-size:18px;line-height:1.7;-webkit-tap-highlight-color:#f6851f33}
 <section class="news sec" id="news">
   <div class="w"><h2>مدارات روّاد</h2><p class="lead">محتوى مكتوب بأسلوب بسيط، يكتبه الأعضاء ويصممونه. اختر مدارًا واقرأ منه.</p></div>
   <div class="rail" id="rail" tabindex="0" aria-label="مدارات روّاد"></div>
-  <div class="w read"><div class="arr"><button id="prev" aria-label="المدار السابق"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l7 7-7 7"/></svg></button><button id="next" aria-label="المدار التالي"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l-7 7 7 7"/></svg></button></div><div aria-live="polite"><blockquote id="quote"></blockquote><footer id="by"></footer></div></div>
+  <div class="w read"><div class="arr"><button id="prev" aria-label="المدار السابق"><svg viewBox="0 0 46 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14H42M32 4l10 10-10 10"/></svg></button><button id="next" aria-label="المدار التالي"><svg viewBox="0 0 46 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M43 14H4M14 4L4 14l10 10"/></svg></button></div><div aria-live="polite"><blockquote id="quote"></blockquote><footer id="by"></footer></div></div>
 </section>
 
 <section class="team" id="team"><div class="w">
@@ -378,7 +391,7 @@ body{font-size:18px;line-height:1.7;-webkit-tap-highlight-color:#f6851f33}
   <h2>دورك الآن<svg viewBox="0 0 234 34" data-j="line" aria-hidden="true"></svg></h2>
   <p class="iam"><label for="nm">أنا</label><span class="fld"><input id="nm" maxlength="24" autocomplete="name" placeholder="اكتب اسمك"><svg viewBox="0 0 100 12" preserveAspectRatio="none" data-j="und" aria-hidden="true"></svg></span></p>
   <fieldset><legend>وبصمتي في فريق</legend><div class="pick" id="pick"></div></fieldset>
-  <a class="btn" id="go" href="mailto:rwadsultanclub@psu.edu.sa">أرسل طلب الانضمام</a>
+  <a id="go" href="mailto:rwadsultanclub@psu.edu.sa">أرسل طلب الانضمام<svg viewBox="0 0 234 30" data-j="send" aria-hidden="true"></svg></a>
   <ul class="more"><li><svg viewBox="0 0 90 80" data-j="heart" aria-hidden="true"></svg><div><h3>جهة راعية؟</h3><p>كن شريكًا في مؤتمراتنا ولقاءاتنا، بمنافع متبادلة مع النادي والجامعة.</p><a href="mailto:rwadsultanclub@psu.edu.sa?subject=رعاية فعاليات روّاد سلطان">كن شريكًا</a></div></li><li><svg viewBox="0 0 90 80" data-j="talk" aria-hidden="true"></svg><div><h3>عندك قصة؟</h3><p>نؤمن بأن لكل شخص صنعة تستحق أن تُحكى.</p><a href="mailto:rwadsultanclub@psu.edu.sa?subject=ضيف في روّاد سلطان">احكِها معنا</a></div></li></ul>
 </div></section>
 </main>
@@ -409,29 +422,29 @@ $('ridges').innerHTML=h}
 document.querySelectorAll('.tab').forEach(t=>{t.innerHTML=[...t.dataset.y].map(c=>`<i>${c}</i>`).join('');t.setAttribute('aria-label',t.dataset.y);t.setAttribute('role','img')});
 
 /* الخيط: ينساب من ساق المايك ثم ينزل مستقيمًا على السنوات */
-const story=$('story'),th=$('thread'),[trk,run]=th.querySelectorAll('path');let tbl=[],len=0,rk=0,rh0=0;const ri=$('ro').firstChild;
+const story=$('story'),th=$('thread'),[trk,run]=th.querySelectorAll('path');let tbl=[],len=0,rk=0,sy=0,cy0=0,ch0=0;
 function weave(){
   const o=story.getBoundingClientRect(),m=document.querySelector('.mark').getBoundingClientRect();
   th.style.setProperty('--tw',(m.width*.0256).toFixed(1)+'px');
   const x=m.left+m.width/2-o.left,t=[...story.querySelectorAll('.tab')].map(e=>e.getBoundingClientRect()),e=t[t.length-1];
   const X=t[0].left+t[0].width/2-o.left,k=innerWidth>820?230:170;
   const d=`M${x} -4C${x} ${k*.75} ${X} ${k*.2} ${X} ${k}V${e.top+e.height/2-o.top}`;
-  trk.setAttribute('d',d);run.setAttribute('d',d.slice(0,d.lastIndexOf('V')));const tw=m.width*.0256;rk=k;rh0=e.top+e.height/2-o.top-k;Object.assign($('ro').style,{left:X-tw/2+'px',width:tw+'px',top:k+'px',height:rh0+'px'});
+  trk.setAttribute('d',d);run.setAttribute('d',d.slice(0,d.lastIndexOf('V')));const tw=m.width*.0256;rk=k;sy=o.top+scrollY;Object.assign($('ro').style,{left:X-tw/2+'px',width:tw+'px',top:k+'px',height:e.top+e.height/2-o.top-k+'px'});const cm=$('comp').parentNode.getBoundingClientRect();cy0=cm.top+scrollY+cm.height/2;
   len=run.getTotalLength();tbl=[];for(let i=0;i<=500;i++)tbl.push(run.getPointAtLength(len*i/500).y);
   run.style.strokeDasharray=len;pull()}
 let busy=0;
-function pull(){busy=0;const y=innerHeight*.62-story.getBoundingClientRect().top;
-  ri.style.transform=`translateY(${calm?0:Math.min(0,Math.max(-rh0-20,y-rk-rh0))}px)`;if(calm)run.style.strokeDashoffset=0;else{let i=0;while(i<500&&tbl[i+1]<=y)i++;
-    const f=i<500?Math.max(0,Math.min(1,(y-tbl[i])/((tbl[i+1]-tbl[i])||1))):0;run.style.strokeDashoffset=y<=0?len:len*(1-(i+f)/500);
-    const c=$('comp').getBoundingClientRect();if(c.bottom>-200&&c.top<innerHeight+200)$('comp').style.transform=`rotate(${((c.top+c.height/2-innerHeight/2)/innerHeight*70).toFixed(1)}deg)`}}
+let cd=0;function pull(){busy=0;const v=scrollY-sy,y=innerHeight*.62+v;
+  if(calm)run.style.strokeDashoffset=0;else{const g=y<=0?0:y>=rk?2:1;
+    if(g==1||g!=cd){cd=g;let i=0;while(i<500&&tbl[i+1]<=y)i++;const f=i<500?Math.max(0,Math.min(1,(y-tbl[i])/((tbl[i+1]-tbl[i])||1))):0;run.style.strokeDashoffset=y<=0?len:len*(1-(i+f)/500)}
+    const c=cy0-scrollY-innerHeight/2;if(Math.abs(c)<innerHeight)$('comp').style.transform=`rotate(${(c/innerHeight*70).toFixed(1)}deg)`}}
 addEventListener('scroll',()=>{if(!busy){busy=1;requestAnimationFrame(pull)}},{passive:true});
 const watch=new ResizeObserver(()=>weave());watch.observe(story);
 if(document.fonts)document.fonts.ready.then(weave);
 
 $('nums').innerHTML=[['٦٣ ألف','مستمع'],['٣٧','حلقة'],['+٤٠','متحدث'],['+١٥','لقاء'],['+٤٥٠٠','حضور'],['٤','نسخ من تيدكس']].map(a=>`<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('');
 $('bars').innerHTML=[['السعودية',66.1,'٦٦٫١٪'],['الكويت',10.7,'١٠٫٧٪'],['مصر',10.4,'١٠٫٤٪'],['الإمارات',7.9,'٧٫٩٪'],['العراق',4.9,'٤٫٩٪']].map(a=>`<li>${a[0]}<span><i style="--v:${a[1]/66.1*100}%"></i></span>${a[2]}</li>`).join('');
-$('faces').innerHTML=[["juraisi", "أ. عمر الجريسي"], ["rajhi", "د. عبدالعزيز الراجحي"], ["ghunaim", "د. خالد الغنيم"], ["dabyan", "أ. مشهور الدبيان"], ["suaidan", "أ. عبدالله السعيدان"], ["hazzaa", "د. سلوى الهزّاع"], ["bakr", "أ. طلال البكر"], ["mishal", "أ. مشعل السديري"], ["mojel", "د. إبراهيم المعجل"], ["sulaiman", "د. سمية السليمان"], ["sanouni", "أ. منصور الصعنوني"], ["yara", "أ. يارا النملة"], ["jumaiah", "ناصر الجميعة"], ["ammari", "أ. فهد العماري"], ["mousa", "أ. محمد الموسى"], ["abdulkarim", "د. سارة العبدالكريم"], ["shahd", "أ. شهد العقيلي"], ["hadyan", "أ. عبدالعزيز الهديان"], ["mishari", "م. مشاري الجويرة"], ["attar", "أ. أحمد العطار"], ["tamimi", "فهد التميمي"], ["thamer", "أ. ثامر السنيدي"], ["muzna", "د. مزنة العمير"], ["shumaimri", "مشاعل الشميمري"]].map(a=>`<li><div><img src="img/g-${a[0]}.webp" loading="lazy" decoding="async" alt=""></div><p>${a[1]}</p></li>`).join('');
-$('logos').innerHTML=[["hawi", "هاوي", 335, 191], ["neoleap", "نيوليب", 335, 143], ["fhc", "جياد المستقبل", 520, 151], ["dkhoni", "دخوني", 520, 71], ["archi", "ارتشي", 520, 164], ["breehant", "محمصة بريهانت", 237, 240], ["mrsool", "مرسول", 228, 241], ["nabataty", "نباتاتي", 252, 173], ["abyan", "أبيان المالية", 359, 134], ["floward", "فلاورد", 341, 128], ["stc", "stc", 265, 268], ["hunger", "هنقرستيشن", 258, 259], ["ngo", "n.go", 280, 262], ["labayh", "لبيه", 426, 183], ["mental", "المركز الوطني لتعزيز الصحة النفسية", 633, 146], ["plenty", "PLENTY SLD'S", 259, 255], ["coyard", "كويارد", 292, 285], ["volume", "VOLUME", 286, 285], ["toastic", "توستيك", 286, 285], ["sors", "SORS", 286, 286], ["infuse", "Infuse", 299, 183], ["musabbat", "مسبّت", 298, 183]].map(a=>`<li><img src="img/p-${a[0]}.png" style="--w:${a[2]};--r:${a[2]/a[3]}" loading="lazy" decoding="async" alt="${a[1]}"></li>`).join('');
+$('faces').innerHTML=[["juraisi", "أ. عمر الجريسي"], ["rajhi", "د. عبدالعزيز الراجحي"], ["ghunaim", "د. خالد الغنيم"], ["dabyan", "أ. مشهور الدبيان"], ["suaidan", "أ. عبدالله السعيدان"], ["hazzaa", "د. سلوى الهزّاع"], ["bakr", "أ. طلال البكر"], ["mishal", "أ. مشعل السديري"], ["mojel", "د. إبراهيم المعجل"], ["sulaiman", "د. سمية السليمان"], ["sanouni", "أ. منصور الصعنوني"], ["yara", "أ. يارا النملة"], ["jumaiah", "ناصر الجميعة"], ["ammari", "أ. فهد العماري"], ["mousa", "أ. محمد الموسى"], ["abdulkarim", "د. سارة العبدالكريم"], ["shahd", "أ. شهد العقيلي"], ["hadyan", "أ. عبدالعزيز الهديان"], ["mishari", "م. مشاري الجويرة"], ["attar", "أ. أحمد العطار"], ["tamimi", "فهد التميمي"], ["thamer", "أ. ثامر السنيدي"], ["muzna", "د. مزنة العمير"], ["shumaimri", "مشاعل الشميمري"]].map(a=>`<li><div><img src="img/g-${a[0]}.webp" alt=""></div><p>${a[1]}</p></li>`).join('');
+$('logos').innerHTML=[["hawi", "هاوي", 335, 191], ["neoleap", "نيوليب", 335, 143], ["fhc", "جياد المستقبل", 520, 151], ["dkhoni", "دخوني", 520, 71], ["archi", "ارتشي", 520, 164], ["breehant", "محمصة بريهانت", 237, 240], ["mrsool", "مرسول", 228, 241], ["nabataty", "نباتاتي", 252, 173], ["abyan", "أبيان المالية", 359, 134], ["floward", "فلاورد", 341, 128], ["stc", "stc", 265, 268], ["hunger", "هنقرستيشن", 258, 259], ["ngo", "n.go", 280, 262], ["labayh", "لبيه", 426, 183], ["mental", "المركز الوطني لتعزيز الصحة النفسية", 633, 146], ["plenty", "PLENTY SLD'S", 259, 255], ["coyard", "كويارد", 292, 285], ["volume", "VOLUME", 286, 285], ["toastic", "توستيك", 286, 285], ["sors", "SORS", 286, 286], ["infuse", "Infuse", 299, 183], ["musabbat", "مسبّت", 298, 183]].map(a=>`<li><img src="img/p-${a[0]}.png" style="--w:${a[2]};--r:${a[2]/a[3]}" alt="${a[1]}"></li>`).join('');
 
 /* المدارات */
 const N=[
@@ -521,7 +534,7 @@ cord();document.fonts&&document.fonts.ready.then(cord);let cw=innerWidth;addEven
 if(!calm){S.querySelectorAll('.crew>svg').forEach(s=>{let tm;s.addEventListener('pointerenter',()=>{clearInterval(tm);let n=0;S.classList.remove('go','wait');tm=setInterval(()=>{s.innerHTML=art(s.dataset.n,+s.dataset.s+(++n%4)*101);if(n>11)clearInterval(tm)},130)})});
 if('IntersectionObserver'in window){S.classList.add('wait');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){S.classList.replace('wait','go');o.disconnect();setTimeout(()=>S.classList.remove('go'),5e3)}},{threshold:.08}).observe(S)}}/* دورك: الاسم والفريق، وسلك يوصل بينهما */
 {const C0=[O,Y,G,N],pal=a=>{[O,Y,G,N]=a},on=['#ffffff','#ffd766','#ffffff','#013047'],off=['#ffb469','#ffb469','#ffc48a','#013047'],J=$('jo'),nm=$('nm');
-const X={line:D.line,und:k=>k.ln([[1,6],[25,4],[60,7],[99,4],[70,9],[30,9]],O,3.4),
+const X={line:D.line,send:k=>{k.ln([[230,11],[160,15],[80,10],[12,15]],O,4);k.ln([[27,4],[10,15],[29,26]],O,4)},und:k=>k.ln([[1,6],[25,4],[60,7],[99,4],[70,9],[30,9]],O,3.4),
 heart:k=>{k.sp([[42,70],[10,38],[12,16],[30,10],[42,24],[54,10],[72,16],[74,38]],{c:O,g:7,w:5,s:3})},
 talk:k=>{k.sp([[8,14],[44,6],[80,14],[84,36],[74,54],[44,57],[24,74],[24,54],[8,42]],{s:3});for(const x of[24,45,66])k.curl(x,33,8,O,3,2)}};
 const dr=(fn,s,p)=>{pal(p);const k=pen(s);fn(k);const h=k.out();pal(C0);return h};
@@ -549,12 +562,13 @@ paint();all();document.fonts&&document.fonts.ready.then(all);addEventListener('r
 {const dk=$('dock'),ma=dk.querySelector('.ma'),yr=dk.querySelector('.yr'),H=document.querySelector('.hero'),F=document.querySelector('.foot'),S=[...ma.children].map(a=>[a,$(a.hash.slice(1))]),T=[...document.querySelectorAll('.ch')];
 const Y=[];T.forEach(c=>{const y=c.querySelector('.tab').dataset.y;if(!Y.some(v=>v[0]==y)){c.id=c.id||'y'+Y.length;const a=document.createElement('a');a.href='#'+c.id;a.textContent=y;yr.append(a);Y.push([y,c,a])}});
 const mq=matchMedia('(max-width:820px)');let ly=scrollY,up=0,q=0;
-const at=(L,k)=>{let r=-1;L.forEach((v,i)=>{if(v[k].getBoundingClientRect().top<innerHeight*.45)r=i});return r};
+let sp=[],yp=[],hb=0,ft=0,oi=-2,oj=-2;const mea=()=>{const y=scrollY,P=e=>e.getBoundingClientRect().top+y;sp=S.map(v=>P(v[1]));yp=Y.map(v=>P(v[1]));hb=P(H)+H.offsetHeight;ft=P(F);run2()};
+const at=p=>{const y=scrollY+innerHeight*.45;let r=-1;for(let i=0;i<p.length;i++)if(p[i]<y)r=i;return r};
 const set=(L,k,i)=>L.forEach((v,n)=>n==i?v[k].setAttribute('aria-current','true'):v[k].removeAttribute('aria-current'));
 const run2=()=>{q=0;if(!mq.matches)return;const y=scrollY,d=y-ly;if(Math.abs(d)>6){up=d<0;ly=y}
-  dk.classList.toggle('on',H.getBoundingClientRect().bottom<innerHeight*.3&&F.getBoundingClientRect().top>innerHeight-90&&document.activeElement!=$('nm'));
-  const i=at(S,1);set(S,0,i);const j=at(Y,1);set(Y,2,j);yr.classList.toggle('on',!!up&&i==0&&j>=0)};
-addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(run2)}},{passive:true});$('nm').addEventListener('focus',run2);$('nm').addEventListener('blur',()=>setTimeout(run2,50));run2();
+  dk.classList.toggle('on',hb-y<innerHeight*.3&&ft-y>innerHeight-90&&document.activeElement!=$('nm'));
+  const i=at(sp),j=at(yp);if(i!=oi)set(S,0,oi=i);if(j!=oj)set(Y,2,oj=j);yr.classList.toggle('on',!!up&&i==0&&j>=0)};
+addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(run2)}},{passive:true});$('nm').addEventListener('focus',run2);$('nm').addEventListener('blur',()=>setTimeout(run2,50));new ResizeObserver(mea).observe(document.body);
 new IntersectionObserver(e=>H.classList.toggle('off',!e[0].isIntersecting)).observe(H);
 /* سحب المدارات يغيّر النص مع البطاقة */
 let t=0;rail.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(!mq.matches)return;const r=rail.getBoundingClientRect(),m=r.left+r.width/2;let b=0,bd=1e9;[...rail.children].forEach((c,i)=>{const a=c.getBoundingClientRect(),d=Math.abs(a.left+a.width/2-m);if(d<bd){bd=d;b=i}});if(b!=cur)pick(b)},140)},{passive:true});
