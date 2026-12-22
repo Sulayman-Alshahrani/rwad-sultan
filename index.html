@@ -257,10 +257,10 @@ body{font-size:18px;line-height:1.7;-webkit-tap-highlight-color:#f6851f33}
 }
 @media(max-width:350px){.dock{font-size:13.5px}.dock .ma{padding-inline:4px}.dock .ma a{padding-inline:3px}.fm{width:92px;height:156px;left:0}.un img{width:166px}}
 /* روابط الواجهة: الخط نفسه يمشي أو يصير صوتًا */
-.acts{gap:22px 46px;align-items:flex-start}
-.go{display:block;text-decoration:none;color:var(--n);font:800 27px/1.4 var(--head);white-space:nowrap}
-.go svg{display:block;width:100%;height:52px;overflow:visible;margin-top:2px}
-.go path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.1;animation:dr1 1s .25s ease-out backwards}
+.acts{gap:18px 36px;align-items:flex-start}
+.go{display:block;text-decoration:none;color:var(--n);font:700 20px/1.4 var(--head);white-space:nowrap}
+.go svg{display:block;width:0;min-width:100%;height:auto;aspect-ratio:200/52;overflow:visible;margin-top:2px}
+.go path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.1;animation:dr1 1s .25s ease-out backwards}
 .go path+path{animation-delay:1.05s;animation-duration:.35s}
 .go:hover path{animation:dr2 .8s ease-out}.go:hover path+path{animation-delay:0s}
 @keyframes dr1{from{stroke-dashoffset:1.05}}@keyframes dr2{from{stroke-dashoffset:1.05}}
@@ -268,7 +268,7 @@ body{font-size:18px;line-height:1.7;-webkit-tap-highlight-color:#f6851f33}
 #go:focus-visible{outline:3px solid var(--n);outline-offset:8px;border-radius:8px}#go:hover{color:#fff}
 .arr{gap:18px}.arr button{width:56px;height:48px;border-radius:0;background:none;color:var(--n)}.arr svg{width:46px;height:28px;stroke-width:5}.arr button:hover{color:#cf5f00}
 .rail button[aria-pressed=true]::after{content:none}.rail button{transition:translate .25s,scale .25s}.rail button:not([aria-pressed=true]){scale:.92}
-@media(max-width:820px){.acts{gap:18px 34px;flex-wrap:nowrap}.go{font-size:clamp(18px,5.6vw,25px)}.go svg{height:auto}#go{font-size:32px;margin-top:34px}}
+@media(max-width:820px){.acts{gap:18px 32px;flex-wrap:nowrap}.go{font-size:clamp(16px,4.7vw,19px)}#go{font-size:32px;margin-top:34px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.draw path{stroke-dashoffset:0}}
 </style>
 </head>
