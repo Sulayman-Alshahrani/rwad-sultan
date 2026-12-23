@@ -473,20 +473,17 @@ function vAll() {
   ${report()}${revBox(noLead)}
   ${tasks.length ? `<section><div class="seg">${Object.entries(A).map(([x, [h, a]]) => `<button data-a="pick" data-k="${x}" aria-pressed="${x === k}" class="${x}">${h}${a.length ? ` <b>${ar(a.length)}</b>` : ''}</button>`).join('')}</div>${rows(A[k][1], 'all') || `<p class="none">${A[k][2]}</p>`}</section>`
     : `<section class="blank"><h2>المهام تبدأ من مدراء الفرق</h2><p>كل مدير فريق يضيف مهام فريقه من صفحته، وتطلع لك هنا أول بأول: وش تأخّر، ووش قيد التنفيذ، ووش خلص. ومؤشر الراديو فوق يمشي كل ما قرب المعرض، وموجاته تكتمل مع كل مهمة تخلص.</p></section>`}
-  <section class="links"><button data-a="mail">راسل الأعضاء بالإيميل</button><button data-a="event">إعدادات المعرض والسباق</button></section>`;
+  <section class="links"><button data-a="mail">راسل الأعضاء بالإيميل</button><button data-a="event">اسم المعرض وتاريخه</button></section>`;
 }
 
 // ---------- الستريك والسباق ----------
-// كل مهمة تنعتمد = نجمة. النار = كم مهمة ورا بعض تسلّمت قبل موعدها، والتأخير يطفيها.
-const goal = () => Math.min(10, Math.max(3, +set.goal || 5));
-const nStars = n => count(n, 'نجمة وحدة', 'نجمتين', 'نجوم', 'نجمة');
+// مسار كل واحد على قد مهامه، ويوصل الكأس لما تنعتمد كلها. النار = كم مهمة ورا بعض تسلّمت قبل موعدها، والتأخير يطفيها.
 const sent = t => Math.min(t.sentAt || Infinity, t.doneAt || Infinity);
 function streak(id) {
   const a = tasks.filter(t => t.owner === id), D = a.filter(t => t.state === 'done').sort((x, y) => sent(x) - sent(y));
   let fire = 0; D.forEach(t => fire = sent(t) > time(t) && sent(t) !== Infinity ? 0 : fire + 1);
   if (a.some(isLate)) fire = 0;
-  const G = D.length >= goal() ? D.map(t => t.doneAt || 0).sort((x, y) => x - y)[goal() - 1] : Infinity;
-  return {n: D.length, fire, soon: fire > 0 && a.some(t => t.state === 'todo' && !isLate(t) && diff(new Date(), t.due) <= 1), at: G};
+  return {n: D.length, all: a.length, won: a.length > 0 && D.length === a.length, part: a.length ? D.length / a.length : 0, fire, soon: fire > 0 && a.some(t => t.state === 'todo' && !isLate(t) && diff(new Date(), t.due) <= 1), at: Math.max(0, ...D.map(t => t.doneAt || 0))};
 }
 const FLAME = '<svg class="flame" viewBox="0 0 40 50" aria-hidden="true"><path fill="#f6851f" d="M21 1c2 8 8 11 12 18 3 5 5 10 4 16-2 9-9 14-17 14S4 44 3 35c-1-7 3-12 6-17 1 4 2 6 5 7 0-9 2-17 7-24z"/><path fill="#fdb614" d="M21 21c1 5 9 9 8 17-1 6-5 9-9 9s-9-3-9-9c0-5 3-8 5-11 1 2 2 3 3 3 0-3 0-6 2-9z"/><path fill="#fff1d8" d="M20 34c1 3 4 4 4 8 0 3-2 5-4 5s-4-2-4-5c0-4 3-5 4-8z"/></svg>';
 const GLASS = '<svg class="glass" viewBox="0 0 30 40" aria-hidden="true"><path d="M6 5c0 9 6 11 6 15s-6 6-6 15h18c0-9-6-11-6-15s6-6 6-15z" fill="#fff1d8" stroke="#a84a00" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 12h12c-1 4-5 5-6 8-1-3-5-4-6-8zM8 33c1-4 5-4 7-7 2 3 6 3 7 7z" fill="#f6851f"/><path d="M4 4h22M4 36h22" stroke="#a84a00" stroke-width="4" stroke-linecap="round"/></svg>';
@@ -496,21 +493,21 @@ const CUP = '<svg class="cup" viewBox="0 0 60 64" aria-hidden="true"><path d="M1
 const RUN = '<svg class="run" viewBox="0 0 56 62" aria-hidden="true"><g fill="none" stroke="#013047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path class="l1" d="M23 40l-8 7-8-2"/><path class="l2" d="M33 40l5 9 9 6"/><path d="M10 26L3 32M46 25l7-6"/></g><circle cx="28" cy="24" r="19" fill="#f6851f"/><g fill="none" stroke="#fff1d8" stroke-width="2.6" stroke-linecap="round"><path d="M16 27a12 12 0 0112-14M34 14a12 12 0 016 11M21 28a7 7 0 0114-4M35 30a7 7 0 01-3 4M27 24v8"/></g></svg>';
 const fireTag = s => s.fire ? `<span class="fire" title="${s.soon ? 'عنده تسليم قريب' : 'ستريك'}">${FLAME}<b>${ar(s.fire)}</b>${s.soon ? GLASS : ''}</span>` : '';
 function vRace() {
-  const N = goal(), m = me(), A = people.map(p => ({p, ...streak(p.id)})).sort((a, b) => (a.at === b.at ? 0 : a.at - b.at) || b.n - a.n || b.fire - a.fire || (a.p.id === m.id ? -1 : b.p.id === m.id ? 1 : 0) || TK.indexOf(a.p.team) - TK.indexOf(b.p.team) || order(a.p) - order(b.p));
-  const W = A.filter(x => x.n >= N);
-  return `<section class="rh"><div><h2>${W.length ? `${esc(nameOf(W[0].p))} أول من وصل الكأس` : 'مين بيوصل أول؟'}</h2><p>كل مهمة تخلصها وتنعتمد لك نجمة، و${nStars(N)} توصّلك للكأس.</p>
+  const m = me(), A = people.map(p => ({p, ...streak(p.id)})).sort((a, b) => b.part - a.part || b.n - a.n || b.fire - a.fire || (a.won ? a.at - b.at : 0) || !!b.all - !!a.all || (b.p.id === m.id) - (a.p.id === m.id) || TK.indexOf(a.p.team) - TK.indexOf(b.p.team) || order(a.p) - order(b.p));
+  const W = A.filter(x => x.n);
+  return `<section class="rh"><div><h2>${W.length ? `بالصدارة: ${esc(nameOf(W[0].p))}` : 'مين بيوصل أول؟'}</h2><p>مسارك على قد مهامك: كل مهمة تنعتمد لك تقرّبك، ولما تخلصها كلها توصل الكأس.</p>
     <p class="rl">${FLAME}<span>سلّم قبل الموعد وتكبر نارك. تتأخر؟ تنطفي وتبدأ من جديد.</span></p><p class="rl">${GLASS}<span>الساعة الرملية يعني عليك تسليم اليوم أو بكرة، الحق على نارك.</span></p></div>${CUP}</section>
-  <ul class="race">${A.map(x => { const at = Math.min(x.n, N), won = x.n >= N;
-    return `<li class="${x.p.id === m.id ? 'me ' : ''}${won ? 'won' : ''}"><div class="rn"><b>${esc(nameOf(x.p))}</b>${fireTag(x)}<small>${x.n ? nStars(x.n) : TEAMS[x.p.team] || 'إدارة النادي'}</small></div>
-    <div class="trk" role="img" aria-label="${esc(nameOf(x.p))}: ${ar(at)} من ${ar(N)}"><div class="ln"><i style="width:${at / N * 100}%"></i>${Array.from({length: N - 1}, (_, i) => `<svg class="st${i < at ? ' on' : ''}" viewBox="0 0 24 24" style="inset-inline-start:${(i + 1) / N * 100}%">${STAR}</svg>`).join('')}<span class="rr" style="inset-inline-start:${won ? 'calc(100% - 46px)' : at / N * 100 + '%'}">${RUN}${x.fire ? FLAME : ''}</span>${CUP}</div></div></li>` }).join('')}</ul>`;
+  <ul class="race">${A.map(x => { const S = Math.min(x.all, 8);
+    return `<li class="${x.p.id === m.id ? 'me ' : ''}${x.won ? 'won' : ''}"><div class="rn"><b>${esc(nameOf(x.p))}</b>${fireTag(x)}<small>${x.all ? `${ar(x.n)} من ${ar(x.all)}` : 'بدون مهام للحين'}</small></div>
+    <div class="trk"><div class="ln"><i style="width:${x.part * 100}%"></i>${Array.from({length: Math.max(0, S - 1)}, (_, i) => `<svg class="st${(i + 1) / S <= x.part + 1e-9 ? ' on' : ''}" viewBox="0 0 24 24" aria-hidden="true" style="inset-inline-start:${(i + 1) / S * 100}%">${STAR}</svg>`).join('')}<span class="rr" style="inset-inline-start:${x.won ? 'calc(100% - 46px)' : `min(${x.part * 100}%, 100% - 46px)`}">${RUN}${x.fire ? FLAME : ''}</span>${CUP}</div></div></li>` }).join('')}</ul>`;
 }
 // أول ما تنعتمد لك مهمة، تطلع لك النار
 function cheer() {
   const m = me(), s = streak(m.id), k = 'stars-' + m.id, was = ls.get(k); if (was !== null && s.n > +was && ($('dlg').open || menu)) return;
   if (was !== String(s.n)) ls.set(k, String(s.n)); if (was === null || s.n <= +was) return;
-  const N = goal(), l = N - s.n;
-  show({kind: 'cheer'}, `<form class="cheer">${s.fire ? `<div class="big">${FLAME}<b>${ar(s.fire)}</b></div>` : `<div class="big">${CUP}</div>`}<h2>${l === 0 ? 'وصلت الكأس!' : s.fire > 1 ? 'نارك والعة' : s.fire ? 'ولعت نارك' : 'كسبت نجمة'}</h2>
-  <p>${s.fire > 1 ? `${nTasks(s.fire)} ورا بعض قبل الموعد. ` : ''}${l > 0 ? `باقي لك ${nStars(l)} وتوصل الكأس.` : 'يعطيك العافية، كفيت ووفيت.'}</p><div class="btns"><button type="button" class="go" data-a="torace">شف السباق</button><button type="button" data-a="shut">تمام</button></div></form>`);
+  const l = s.all - s.n;
+  show({kind: 'cheer'}, `<form class="cheer">${s.fire ? `<div class="big">${FLAME}<b>${ar(s.fire)}</b></div>` : `<div class="big">${CUP}</div>`}<h2>${l === 0 ? 'وصلت الكأس!' : s.fire > 1 ? 'نارك والعة' : s.fire ? 'ولعت نارك' : 'خطوة أقرب للكأس'}</h2>
+  <p>${s.fire > 1 ? `${nTasks(s.fire)} ورا بعض قبل الموعد. ` : ''}${l > 0 ? `باقي لك ${nTasks(l)} وتوصل الكأس.` : 'خلصت كل مهامك، يعطيك العافية.'}</p><div class="btns"><button type="button" class="go" data-a="torace">شف السباق</button><button type="button" data-a="shut">تمام</button></div></form>`);
 }
 
 // ---------- مهامي ----------
@@ -522,7 +519,7 @@ function vMine() {
   ${group('المطلوب منك الحين', rows(by(['late', 'now']), 'mine'))}${group('سلّمتها وتنتظر الاعتماد', rows(by(['review']), 'mine'))}${group('بعدين، تنتظر فريق ثاني', rows(by(['wait']), 'mine'))}${oldBox(done, 'mine')}</section>
   ${L.map(l => { const b = itemsOf(l); return `<section><div class="sp"><h2>${esc(l.title)}</h2>${l.team === m.team ? `<button data-a="paste" data-l="${esc(l.id)}">أضف أسماء</button>` : ''}</div>${itemTable(l, b)}</section>` }).join('')}`;
 }
-const mineFire = m => { const s = streak(m.id); return s.n || s.fire ? `<button class="txt mf" data-a="torace">${s.fire ? fireTag(s) : ''}<span>${s.soon ? 'الحق على نارك' : s.n >= goal() ? 'وصلت الكأس' : `معك ${nStars(s.n)}، وباقي ${nStars(goal() - s.n)} على الكأس`}</span></button>` : '' };
+const mineFire = m => { const s = streak(m.id); return s.n || s.fire ? `<button class="txt mf" data-a="torace">${s.fire ? fireTag(s) : ''}<span>${s.soon ? 'الحق على نارك' : s.won ? 'وصلت الكأس' : `باقي ${nTasks(s.all - s.n)} على الكأس`}</span></button>` : '' };
 const oldBox = (a, mode) => a.length ? `<details><summary>المكتملة (${ar(a.length)})</summary>${rows(a, mode)}</details>` : '';
 
 // ---------- صفحة الفرق ----------
@@ -741,7 +738,7 @@ const ACT = {
     const go = f => save(() => Promise.all(F.map(x => store.update('items/' + x.id, {owner: f(x)}))));
     if (await go(x => to[x.id])) toast('توزعت الأسماء.', () => go(() => ''));
   },
-  event: () => show({kind: 'event'}, `<form id="ef">${top_('المعرض')}<label class="f">الاسم<input id="e-n" required maxlength="60" value="${esc(set.name || NAME)}"></label><div class="two"><label class="f">أول يوم<input id="e-d" type="date" required value="${esc(set.date)}"></label><label class="f">آخر يوم<input id="e-e" type="date" value="${esc(set.end)}"></label></div><label class="f">كم نجمة توصّل للكأس؟<select id="e-g">${opts([3, 4, 5, 6, 7, 8, 9, 10].map(n => [String(n), nStars(n)]), String(goal()))}</select></label><button class="go">احفظ</button></form>`),
+  event: () => show({kind: 'event'}, `<form id="ef">${top_('المعرض')}<label class="f">الاسم<input id="e-n" required maxlength="60" value="${esc(set.name || NAME)}"></label><div class="two"><label class="f">أول يوم<input id="e-d" type="date" required value="${esc(set.date)}"></label><label class="f">آخر يوم<input id="e-e" type="date" value="${esc(set.end)}"></label></div><button class="go">احفظ</button></form>`),
   login, out() { if ($('dlg').open) shut(); auth ? auth.signOut() : toast('في المعاينة ما فيه حساب تطلع منه.') },
   who() { const m = me(); show({kind: 'who'}, `<form>${top_(esc(nameOf(m)))}<p>${ROLES[m.role]}${TEAMS[m.team] ? '، فريق ' + TEAMS[m.team] : ''}</p><div class="btns"><button type="button" data-a="out">تسجيل خروج</button></div></form>`) },
   reset() { ls.set('rwad-demo', ''); location.reload() },
@@ -771,7 +768,7 @@ const SUBMIT = {
   },
   async bf() { const t = T(dlg.id), n = $('b-n').value.trim(); if (n && await patch('tasks/' + t.id, {state: 'todo', back: n})) { shut(); toast('رجعت إلى ' + own(t) + '.') } },
   async mf() { const id = dlg.id, v = {name: $('m-n').value.trim()}; if ($('m-r')) { v.team = $('m-k').value; v.role = $('m-r').value } if (v.name && await (id ? patch('people/' + id, v) : put('people/' + uid(), {team, role: 'member', n: Date.now(), ...v}))) shut() },
-  async ef() { if (await patch('settings/main', {name: $('e-n').value.trim(), date: $('e-d').value, end: $('e-e').value || $('e-d').value, goal: +$('e-g').value})) shut() },
+  async ef() { if (await patch('settings/main', {name: $('e-n').value.trim(), date: $('e-d').value, end: $('e-e').value || $('e-d').value})) shut() },
   async pf() {
     let l = lists.find(x => x.id === dlg.id); const text = $('p-n').value;
     if (!l) { l = {id: 'l' + uid(), title: $('p-t').value.trim(), team, at: Date.now()}; if (!l.title || !await put('lists/' + l.id, bare(l))) return; listId = l.id }
