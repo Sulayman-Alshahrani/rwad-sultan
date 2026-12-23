@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="نروي قصة، تترك بصمة. النادي الأول في جامعة الأمير سلطان المتخصص بصناعة المحتوى وتقديمه.">
 <meta property="og:title" content="روّاد سلطان"><meta property="og:description" content="نروي قصة، تترك بصمة. النادي الأول في جامعة الأمير سلطان المتخصص بصناعة المحتوى وتقديمه."><meta property="og:type" content="website"><meta property="og:url" content="https://sulayman-alshahrani.github.io/rwad-sultan/"><meta property="og:image" content="https://sulayman-alshahrani.github.io/rwad-sultan/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-tab.png" type="image/png"><link rel="apple-touch-icon" href="img/icon-180.png"><meta name="apple-mobile-web-app-title" content="روّاد سلطان">
 <title>روّاد سلطان</title>
 <meta name="theme-color" content="#f6851f">
-<link rel="icon" href="img/icon-tab.png" type="image/png"><link rel="apple-touch-icon" href="img/icon-180.png"><meta name="apple-mobile-web-app-title" content="روّاد سلطان">
 <link rel="preload" as="image" href="img/g-juraisi.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-rajhi.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-ghunaim.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-dabyan.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-suaidan.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-hazzaa.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-bakr.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-mishal.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-mojel.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-sulaiman.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-sanouni.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-yara.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-jumaiah.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-ammari.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-mousa.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-abdulkarim.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-shahd.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-hadyan.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-mishari.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-attar.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-tamimi.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-thamer.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-muzna.webp" fetchpriority="high"><link rel="preload" as="image" href="img/g-shumaimri.webp" fetchpriority="high">
 <style>
 @font-face{font-family:Baloo;src:url(baloo-ar.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
@@ -209,7 +209,9 @@ h1{font-size:clamp(54px,17vw,104px)}
 /* الجوال */
 img{height:auto}
 html,main,.foot{overflow-x:clip}
-#ro{position:absolute;z-index:1;overflow:clip;pointer-events:none}#ro b{position:absolute;inset:-300vh 0 0}#ro i{display:block;position:sticky;top:calc(62vh - 300vh);height:300vh;background:var(--o);border-radius:0 0 99px 99px}
+/* الخيط المستقيم: مسار ثابت، وفوقه شريط يتمدد وطرف دائري، فما ينقطع مهما أسرع التمرير */
+#thread{overflow:visible}#thread .trk{stroke-linecap:butt}.tab{box-shadow:none}
+#ro{position:absolute;z-index:1;pointer-events:none}#ro *{position:absolute;inset:0 0 auto;background:var(--o)}#ro u{height:100%;opacity:.24}#ro b{height:100px;transform-origin:0 0;transform:scaleY(0);will-change:transform}#ro i{top:calc(var(--tw)/-2);height:var(--tw);border-radius:50%;visibility:hidden;will-change:transform}
 .hero.off .hum{animation:none}
 .logos{--mh:92}.logos img{width:min(100%,var(--mh)*var(--r)*1px,var(--w)*1px);max-height:none;aspect-ratio:var(--r)}
 .dock{display:none}
@@ -282,7 +284,7 @@ body{font-size:18px;line-height:1.7;-webkit-tap-highlight-color:#f6851f33}
 
 <main>
 <div class="story" id="story">
-<svg id="thread" aria-hidden="true"><path class="trk"/><path class="run"/></svg><div id="ro" aria-hidden="true"><b><i></i></b></div>
+<svg id="thread" aria-hidden="true"><path class="trk"/><path class="run"/></svg><div id="ro" aria-hidden="true"><u></u><b></b><i></i></div>
 
 <section class="about" id="about"><div>
   <p class="big">نحن نادي <b>روّاد سلطان</b>. نؤمن بأن كل فكرة في عقولنا خطوة نحو تحقيق المستقبل، ونتعهد بأن نكون <b>صوتًا للشباب</b>، نلهمهم ليكونوا قادة الغد.</p>
@@ -417,18 +419,19 @@ $('ridges').innerHTML=h;if(!calm)document.querySelector('.mark').insertAdjacentH
 document.querySelectorAll('.tab').forEach(t=>{t.innerHTML=[...t.dataset.y].map(c=>`<i>${c}</i>`).join('');t.setAttribute('aria-label',t.dataset.y);t.setAttribute('role','img')});
 
 /* الخيط: ينساب من ساق المايك ثم ينزل مستقيمًا على السنوات */
-const story=$('story'),th=$('thread'),[trk,run]=th.querySelectorAll('path');let tbl=[],len=0,rk=0,sy=0,cy0=0,ch0=0;
+const story=$('story'),th=$('thread'),[trk,run]=th.querySelectorAll('path');let tbl=[],len=0,rk=0,rh=0,sy=0,cy0=0,ch0=0;
 function weave(){
   const o=story.getBoundingClientRect(),m=document.querySelector('.mark').getBoundingClientRect();
   th.style.setProperty('--tw',(m.width*.0256).toFixed(1)+'px');
   const x=m.left+m.width/2-o.left,t=[...story.querySelectorAll('.tab')].map(e=>e.getBoundingClientRect()),e=t[t.length-1];
   const X=t[0].left+t[0].width/2-o.left,k=innerWidth>820?230:170;
   const d=`M${x} -4C${x} ${k*.75} ${X} ${k*.2} ${X} ${k}V${e.top+e.height/2-o.top}`;
-  trk.setAttribute('d',d);run.setAttribute('d',d.slice(0,d.lastIndexOf('V')));const tw=m.width*.0256;rk=k;sy=o.top+scrollY;Object.assign($('ro').style,{left:X-tw/2+'px',width:tw+'px',top:k+'px',height:e.top+e.height/2-o.top-k+'px'});const cm=$('comp').parentNode.getBoundingClientRect();cy0=cm.top+scrollY+cm.height/2;
+  [trk,run].forEach(p=>p.setAttribute('d',d.slice(0,d.lastIndexOf('V'))));th.style.height=k+'px';const tw=m.width*.0256;rk=k;rh=e.top+e.height/2-o.top-k;$('ro').style.setProperty('--tw',tw+'px');sy=o.top+scrollY;Object.assign($('ro').style,{left:X-tw/2+'px',width:tw+'px',top:k+'px',height:rh+'px'});const cm=$('comp').parentNode.getBoundingClientRect();cy0=cm.top+scrollY+cm.height/2;
   len=run.getTotalLength();tbl=[];for(let i=0;i<=500;i++)tbl.push(run.getPointAtLength(len*i/500).y);
   run.style.strokeDasharray=len;pull()}
 let busy=0;
-let cd=0;function pull(){busy=0;const v=scrollY-sy,y=innerHeight*.62+v;
+let cd=0;const [bar,tip]=$('ro').querySelectorAll('b,i');function pull(){busy=0;const v=scrollY-sy,y=innerHeight*.62+v,h=calm?rh:Math.max(0,Math.min(rh,y-rk));
+  bar.style.transform=`scaleY(${h/100})`;tip.style.transform=`translateY(${h}px)`;tip.style.visibility=h?'visible':'hidden';
   if(calm)run.style.strokeDashoffset=0;else{const g=y<=0?0:y>=rk?2:1;
     if(g==1||g!=cd){cd=g;let i=0;while(i<500&&tbl[i+1]<=y)i++;const f=i<500?Math.max(0,Math.min(1,(y-tbl[i])/((tbl[i+1]-tbl[i])||1))):0;run.style.strokeDashoffset=y<=0?len:len*(1-(i+f)/500)}
     const c=cy0-scrollY-innerHeight/2;if(Math.abs(c)<innerHeight)$('comp').style.transform=`rotate(${(c/innerHeight*70).toFixed(1)}deg)`}}
