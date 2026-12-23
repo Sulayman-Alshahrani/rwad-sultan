@@ -119,6 +119,21 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;flex:
 .chips{display:grid;gap:3px;padding:0 6px 6px}.chips button{display:block;border:0;min-height:28px;padding:2px 8px;border-radius:7px;font-size:14px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dots i,.chips button{background:var(--c);color:var(--k)}.ev .chips button{box-shadow:0 0 0 1.5px #fff}.off{opacity:.4}
 
+/* الستريك والسباق */
+.flame{width:20px;height:25px;flex:none;transform-origin:50% 100%;animation:fl 1.1s ease-in-out infinite alternate}@keyframes fl{to{transform:scale(1.06,.94) rotate(-2deg)}}.glass{width:16px;height:21px;flex:none}
+.fire{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font:800 18px/1 var(--head)}.fire b{font:inherit!important;color:inherit}.cup{--cu:var(--orange);--cs:#fff1d8}
+.rh{grid-template-columns:minmax(0,1fr) auto;align-items:center;background:linear-gradient(#012538,#0d4a66);color:#fff;border-radius:24px;padding:24px clamp(18px,3vw,34px)}.rh h2{font-size:clamp(27px,3.4vw,38px);color:var(--cream)}.rh>div{display:grid;gap:6px}.rh>.cup{width:150px;height:160px;--cu:var(--yellow);--cs:var(--orange)}.rl{display:flex;align-items:center;gap:10px;color:#dbe7ea}.rl svg{width:22px}
+.race{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px 26px}
+.race li{display:grid;padding:12px 0 8px;border-bottom:1px solid var(--line)}.rn{display:flex;align-items:center;gap:10px}.rn>b{font:700 18px/1.4 var(--head)}.rn small{margin-inline-start:auto;color:var(--dim)}.me .rn>b{color:var(--burnt)}
+.trk{padding:0 14px 0 30px}.ln{position:relative;height:66px}.ln::before,.ln>i{content:"";position:absolute;bottom:13px;height:6px;border-radius:9px;inset-inline-start:0}.ln::before{width:100%;background:#eadfcb}.ln>i{background:var(--navy);transition:width .8s}
+.st{position:absolute;bottom:3px;width:26px;height:26px;margin-inline-start:-13px;fill:#fff;stroke:#d5c6a8;stroke-width:1.8;stroke-linejoin:round}.st.on{fill:var(--yellow);stroke:var(--navy)}
+.ln .cup{position:absolute;bottom:8px;inset-inline-end:-24px;width:42px;height:46px;--cu:#e3d5ba;--cs:#fff}.won .cup{--cu:var(--orange);--cs:#fff1d8}
+.rr{position:absolute;bottom:18px;width:42px;height:46px;margin-inline-start:-21px;transition:inset-inline-start .8s}.run{width:42px;height:46px;display:block}.rr .flame{position:absolute;inset-inline-start:-11px;bottom:4px;width:19px;height:25px;rotate:38deg;z-index:-1}.rr{isolation:isolate}.me .run{animation:hop .5s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-4px)}}
+.rn small{transform:translateY(-3px)}.card .flame{overflow:visible}.card .flame path:first-child{stroke:#fff9ef;stroke-width:7;paint-order:stroke}.card .fire{font-size:22px;gap:8px}
+.mf{color:inherit;text-decoration:none;gap:10px;font:600 17px/1.4 var(--head);margin-top:4px}
+.mf>span:last-child{text-decoration:underline;text-underline-offset:5px}
+.cheer{justify-items:center;text-align:center}.big{position:relative;display:grid;place-items:center}.big .flame{width:150px;height:188px}.big .cup{width:150px;height:160px}.big b{position:absolute;bottom:14px;font:800 62px/1 var(--head);color:var(--navy);-webkit-text-stroke:8px #fff1d8;paint-order:stroke fill}.big:has(.flame){animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.3)}}
+
 /* القوائم */
 select{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
 .pick{width:100%;justify-content:space-between;font:500 16px/1.4 var(--body);text-align:start}.pick span{line-height:2.1;margin-block:-5px -4px;transform:translateY(-3px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick.ph{color:var(--dim)}.pick.s-yes{font-weight:700}
@@ -139,17 +154,17 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12p
 #gate>div{width:min(480px,100%);display:grid;gap:18px;justify-items:center;color:#fff}#gate .mark{height:min(230px,30vh)}#gate h1{font-size:32px;margin:0;text-align:center}
 #gc{width:100%;background:#fff;color:var(--navy);border-radius:24px;padding:24px;display:grid;gap:12px}#gc form{display:grid;gap:12px}#gc>.go,#gc form>.go{min-height:54px;font-size:18px}
 
-@media(max-width:899px){.teams{grid-template-columns:1fr 1fr}.add .g{grid-template-columns:1fr 1fr}.add .big{grid-column:1/-1}.add .go{grid-column:1/-1;order:9}}
+@media(max-width:899px){.race{grid-template-columns:1fr}.teams{grid-template-columns:1fr 1fr}.add .g{grid-template-columns:1fr 1fr}.add .big{grid-column:1/-1}.add .go{grid-column:1/-1;order:9}}
 @media(max-width:699px){
 body{font-size:16px}h2{font-size:24px}#demo .w{flex-wrap:nowrap}#demo label{white-space:nowrap}#demo .pick{flex:1;width:auto}#demo .txt{white-space:nowrap}header .w{grid-template-columns:minmax(0,1fr);min-height:0}h1{font-size:33px}.say{padding-block:14px 66px;position:relative;z-index:1}.set{position:absolute;inset-inline-end:-4px;bottom:0;width:min(146px,39%);margin:0 0 10px}.dune{height:72px}.front{height:24px}.lgo{height:42px}#gate{padding:16px;place-items:start center}#gate>div{gap:12px}#gate .mark{height:min(130px,17vh)}#gate h1{font-size:25px}#gc{padding:20px 18px}.hi .art{height:70px}.teams .art{height:80px}
 #tabs{justify-content:space-between}#tabs a{font-size:18px}main{padding-top:22px}
 .t{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}.due{text-align:end;max-width:44vw}.act{grid-column:1/-1;justify-content:start}.items .t{grid-template-columns:1fr 1fr}.items .what{grid-column:1/-1}
-.teams button{padding:14px}.teams b{font-size:18px}
+.teams button{padding:14px}.rh>.cup{width:84px;height:90px}.race{padding:6px 16px}#tabs{gap:10px}.teams b{font-size:18px}
 .pickt{display:grid;grid-template-columns:1fr 1fr}.pickt button{justify-content:start;font-size:16px}
 .cd{min-height:64px}.cd>button{min-height:62px;padding:4px 0;display:grid;justify-content:stretch;justify-items:center;align-content:start;gap:2px}.cd em{font-size:13px}.cd.ev>button{padding-top:14px}.dots{display:flex}.chips{display:none}.wk{font-size:14px}.wk s{display:none}
 }
 @media(max-width:499px){.add .g{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -195,7 +210,7 @@ body{font-size:16px}h2{font-size:24px}#demo .w{flex-wrap:nowrap}#demo label{whit
 </div><svg class="dune front" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C200-10 420 10 640 50s560 40 800-20v90H0z" fill="#f6851f"/></svg></header>
 <div id="note" hidden><div class="w">انقطع الاتصال بالبيانات. حدّث الصفحة.</div></div>
 <nav id="nav" aria-label="الأقسام"><div class="w" id="tabs"></div></nav>
-<main class="w"><div id="v-all" hidden></div><div id="v-mine" hidden></div><div id="v-cal" hidden></div>
+<main class="w"><div id="v-all" hidden></div><div id="v-mine" hidden></div><div id="v-race" hidden></div><div id="v-cal" hidden></div>
 <div id="v-teams" hidden><div id="t-top"></div><div id="t-add"></div><div id="t-main"></div></div></main>
 </div>
 <dialog id="dlg" aria-label="نافذة"></dialog>
@@ -216,9 +231,9 @@ const TOPS = ['pres', 'vp', 'gm', 'pm'];
 const REPLY = {new: 'ما تواصلنا', sent: 'تواصلنا', yes: 'وافق', no: 'اعتذر'};
 const RANK = {g: 'معتمد', y: 'خيار ثانوي', r: 'مرفوض'};
 const TABS = {
-  top: [['all', 'المشروع'], ['cal', 'التقويم'], ['teams', 'الفرق']],
-  dir: [['teams', 'مهام الفريق'], ['cal', 'التقويم'], ['mine', 'مهامي']],
-  member: [['mine', 'مهامي'], ['cal', 'التقويم']],
+  top: [['all', 'المشروع'], ['cal', 'التقويم'], ['teams', 'الفرق'], ['race', 'السباق']],
+  dir: [['teams', 'مهام الفريق'], ['cal', 'التقويم'], ['mine', 'مهامي'], ['race', 'السباق']],
+  member: [['mine', 'مهامي'], ['cal', 'التقويم'], ['race', 'السباق']],
 };
 
 // ---------- أدوات صغيرة ----------
@@ -457,18 +472,56 @@ function vAll() {
   ${report()}${revBox(noLead)}
   ${tasks.length ? `<section><div class="seg">${Object.entries(A).map(([x, [h, a]]) => `<button data-a="pick" data-k="${x}" aria-pressed="${x === k}" class="${x}">${h}${a.length ? ` <b>${ar(a.length)}</b>` : ''}</button>`).join('')}</div>${rows(A[k][1], 'all') || `<p class="none">${A[k][2]}</p>`}</section>`
     : `<section class="blank"><h2>المهام تبدأ من مدراء الفرق</h2><p>كل مدير فريق يضيف مهام فريقه من صفحته، وتطلع لك هنا أول بأول: وش تأخّر، ووش قيد التنفيذ، ووش خلص. ومؤشر الراديو فوق يمشي كل ما قرب المعرض، وموجاته تكتمل مع كل مهمة تخلص.</p></section>`}
-  <section class="links"><button data-a="mail">راسل الأعضاء بالإيميل</button><button data-a="event">اسم المعرض وتاريخه</button></section>`;
+  <section class="links"><button data-a="mail">راسل الأعضاء بالإيميل</button><button data-a="event">إعدادات المعرض والسباق</button></section>`;
+}
+
+// ---------- الستريك والسباق ----------
+// كل مهمة تنعتمد = نجمة. النار = كم مهمة ورا بعض تسلّمت قبل موعدها، والتأخير يطفيها.
+const goal = () => Math.min(10, Math.max(3, +set.goal || 5));
+const nStars = n => count(n, 'نجمة وحدة', 'نجمتين', 'نجوم', 'نجمة');
+const sent = t => Math.min(t.sentAt || Infinity, t.doneAt || Infinity);
+function streak(id) {
+  const a = tasks.filter(t => t.owner === id), D = a.filter(t => t.state === 'done').sort((x, y) => sent(x) - sent(y));
+  let fire = 0; D.forEach(t => fire = sent(t) > time(t) && sent(t) !== Infinity ? 0 : fire + 1);
+  if (a.some(isLate)) fire = 0;
+  const G = D.length >= goal() ? D.map(t => t.doneAt || 0).sort((x, y) => x - y)[goal() - 1] : Infinity;
+  return {n: D.length, fire, soon: fire > 0 && a.some(t => t.state === 'todo' && !isLate(t) && diff(new Date(), t.due) <= 1), at: G};
+}
+const FLAME = '<svg class="flame" viewBox="0 0 40 50" aria-hidden="true"><path fill="#f6851f" d="M21 1c2 8 8 11 12 18 3 5 5 10 4 16-2 9-9 14-17 14S4 44 3 35c-1-7 3-12 6-17 1 4 2 6 5 7 0-9 2-17 7-24z"/><path fill="#fdb614" d="M21 21c1 5 9 9 8 17-1 6-5 9-9 9s-9-3-9-9c0-5 3-8 5-11 1 2 2 3 3 3 0-3 0-6 2-9z"/><path fill="#fff1d8" d="M20 34c1 3 4 4 4 8 0 3-2 5-4 5s-4-2-4-5c0-4 3-5 4-8z"/></svg>';
+const GLASS = '<svg class="glass" viewBox="0 0 30 40" aria-hidden="true"><path d="M6 5c0 9 6 11 6 15s-6 6-6 15h18c0-9-6-11-6-15s6-6 6-15z" fill="#fff1d8" stroke="#a84a00" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 12h12c-1 4-5 5-6 8-1-3-5-4-6-8zM8 33c1-4 5-4 7-7 2 3 6 3 7 7z" fill="#f6851f"/><path d="M4 4h22M4 36h22" stroke="#a84a00" stroke-width="4" stroke-linecap="round"/></svg>';
+const STAR = '<path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.7 5.9 21l1.2-6.8-5-4.8 6.9-.9z"/>';
+const CUP = '<svg class="cup" viewBox="0 0 60 64" aria-hidden="true"><path d="M15 12H5c0 12 5 18 13 19M45 12h10c0 12-5 18-13 19" fill="none" stroke="var(--cu)" stroke-width="5" stroke-linecap="round"/><path d="M13 5h34v14c0 13-8 20-17 20s-17-7-17-20z" fill="var(--cu)"/><path d="M26 38h8v10h-8zM17 48h26v11H17z" fill="var(--cu)"/><g transform="translate(20 9) scale(.84)" fill="var(--cs)">' + STAR + '</g></svg>';
+// شخصية البرتقالة من عرض الفريق، وبصمة روّاد عليها
+const RUN = '<svg class="run" viewBox="0 0 56 62" aria-hidden="true"><g fill="none" stroke="#013047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path class="l1" d="M23 40l-8 7-8-2"/><path class="l2" d="M33 40l5 9 9 6"/><path d="M10 26L3 32M46 25l7-6"/></g><circle cx="28" cy="24" r="19" fill="#f6851f"/><g fill="none" stroke="#fff1d8" stroke-width="2.6" stroke-linecap="round"><path d="M16 27a12 12 0 0112-14M34 14a12 12 0 016 11M21 28a7 7 0 0114-4M35 30a7 7 0 01-3 4M27 24v8"/></g></svg>';
+const fireTag = s => s.fire ? `<span class="fire" title="${s.soon ? 'عنده تسليم قريب' : 'ستريك'}">${FLAME}<b>${ar(s.fire)}</b>${s.soon ? GLASS : ''}</span>` : '';
+function vRace() {
+  const N = goal(), m = me(), A = people.map(p => ({p, ...streak(p.id)})).sort((a, b) => (a.at === b.at ? 0 : a.at - b.at) || b.n - a.n || b.fire - a.fire || (a.p.id === m.id ? -1 : b.p.id === m.id ? 1 : 0) || TK.indexOf(a.p.team) - TK.indexOf(b.p.team) || order(a.p) - order(b.p));
+  const W = A.filter(x => x.n >= N);
+  return `<section class="rh"><div><h2>${W.length ? `${esc(nameOf(W[0].p))} أول من وصل الكأس` : 'مين بيوصل أول؟'}</h2><p>كل مهمة تخلصها وتنعتمد لك نجمة، و${nStars(N)} توصّلك للكأس.</p>
+    <p class="rl">${FLAME}<span>سلّم قبل الموعد وتكبر نارك. تتأخر؟ تنطفي وتبدأ من جديد.</span></p><p class="rl">${GLASS}<span>الساعة الرملية يعني عليك تسليم اليوم أو بكرة، الحق على نارك.</span></p></div>${CUP}</section>
+  <ul class="race">${A.map(x => { const at = Math.min(x.n, N), won = x.n >= N;
+    return `<li class="${x.p.id === m.id ? 'me ' : ''}${won ? 'won' : ''}"><div class="rn"><b>${esc(nameOf(x.p))}</b>${fireTag(x)}<small>${x.n ? nStars(x.n) : TEAMS[x.p.team] || 'إدارة النادي'}</small></div>
+    <div class="trk" role="img" aria-label="${esc(nameOf(x.p))}: ${ar(at)} من ${ar(N)}"><div class="ln"><i style="width:${at / N * 100}%"></i>${Array.from({length: N - 1}, (_, i) => `<svg class="st${i < at ? ' on' : ''}" viewBox="0 0 24 24" style="inset-inline-start:${(i + 1) / N * 100}%">${STAR}</svg>`).join('')}<span class="rr" style="inset-inline-start:${won ? 'calc(100% - 46px)' : at / N * 100 + '%'}">${RUN}${x.fire ? FLAME : ''}</span>${CUP}</div></div></li>` }).join('')}</ul>`;
+}
+// أول ما تنعتمد لك مهمة، تطلع لك النار
+function cheer() {
+  const m = me(), s = streak(m.id), k = 'stars-' + m.id, was = ls.get(k); if (was !== null && s.n > +was && ($('dlg').open || menu)) return;
+  if (was !== String(s.n)) ls.set(k, String(s.n)); if (was === null || s.n <= +was) return;
+  const N = goal(), l = N - s.n;
+  show({kind: 'cheer'}, `<form class="cheer">${s.fire ? `<div class="big">${FLAME}<b>${ar(s.fire)}</b></div>` : `<div class="big">${CUP}</div>`}<h2>${l === 0 ? 'وصلت الكأس!' : s.fire > 1 ? 'نارك والعة' : s.fire ? 'ولعت نارك' : 'كسبت نجمة'}</h2>
+  <p>${s.fire > 1 ? `${nTasks(s.fire)} ورا بعض قبل الموعد. ` : ''}${l > 0 ? `باقي لك ${nStars(l)} وتوصل الكأس.` : 'يعطيك العافية، كفيت ووفيت.'}</p><div class="btns"><button type="button" class="go" data-a="torace">شف السباق</button><button type="button" data-a="shut">تمام</button></div></form>`);
 }
 
 // ---------- مهامي ----------
 function vMine() {
   const m = me(), a = tasks.filter(mine).sort(byDue), by = s => a.filter(t => s.includes(status(t))), done = by(['done']);
   const L = lists.filter(l => items.some(x => x.list === l.id && x.owner === m.id) || (l.team === m.team && m.role === 'member'));
-  return `<section><div class="hi card ${m.team}"><div><h2>هلا ${esc(first(nameOf(m)))}</h2>${a.length ? `<p class="dim">${done.length ? `خلصت ${ar(done.length)} من ${ar(a.length)} من مهامك.` : `عليك ${nTasks(a.length)}.`}</p>` : ''}</div>${art(m.team)}</div>
+  return `<section><div class="hi card ${m.team}"><div><h2>هلا ${esc(first(nameOf(m)))}</h2>${a.length ? `<p class="dim">${done.length ? `خلصت ${ar(done.length)} من ${ar(a.length)} من مهامك.` : `عليك ${nTasks(a.length)}.`}</p>` : ''}${mineFire(m)}</div>${art(m.team)}</div>
   ${a.length === done.length ? `<p class="none">${a.length ? 'خلصت كل مهامك، يعطيك العافية.' : 'ما عليك مهام للحين. أول ما يضيف لك مدير الفريق مهمة بتطلع هنا.'}</p>` : ''}
   ${group('المطلوب منك الحين', rows(by(['late', 'now']), 'mine'))}${group('سلّمتها وتنتظر الاعتماد', rows(by(['review']), 'mine'))}${group('بعدين، تنتظر فريق ثاني', rows(by(['wait']), 'mine'))}${oldBox(done, 'mine')}</section>
   ${L.map(l => { const b = itemsOf(l); return `<section><div class="sp"><h2>${esc(l.title)}</h2>${l.team === m.team ? `<button data-a="paste" data-l="${esc(l.id)}">أضف أسماء</button>` : ''}</div>${itemTable(l, b)}</section>` }).join('')}`;
 }
+const mineFire = m => { const s = streak(m.id); return s.n || s.fire ? `<button class="txt mf" data-a="torace">${s.fire ? fireTag(s) : ''}<span>${s.soon ? 'الحق على نارك' : s.n >= goal() ? 'وصلت الكأس' : `معك ${nStars(s.n)}، وباقي ${nStars(goal() - s.n)} على الكأس`}</span></button>` : '' };
 const oldBox = (a, mode) => a.length ? `<details><summary>المكتملة (${ar(a.length)})</summary>${rows(a, mode)}</details>` : '';
 
 // ---------- صفحة الفرق ----------
@@ -492,12 +545,12 @@ function vTeamsMain() {
   const inbox = I.length ? `<section class="grp"><h2>تجيكم من فرق ثانية (${ar(I.length)})</h2><ul class="rows">${I.map(t => `<li class="t ${status(t)}" data-id="${esc(t.id)}"><div class="what"><small>${teamTag(t.team)}</small><button class="ttl" data-a="open">${esc(t.title)}</button><span class="who">${esc(own(t))}</span>${t.state === 'done' ? work(t) : ''}</div><div class="due"><b>${t.state === 'done' ? 'وصلتكم' : esc(when(t))}</b><small>${t.state === 'done' ? 'الدور عليكم' : isLate(t) ? 'متأخرة عليكم' : 'لسا عندهم'}</small></div><div class="act"><button data-a="next">أضف دور فريقكم</button></div></li>`).join('')}</ul></section>` : '';
   return `${inbox}<section><div class="tabs"><button data-a="list" data-k="" aria-pressed="${!l}">المهام${n.length ? ` (${ar(n.length)})` : ''}</button>${L.map(x => `<button data-a="list" data-k="${esc(x.id)}" aria-pressed="${x === l}">${esc(x.title)}</button>`).join('')}<button data-a="newlist" class="txt">جدول جديد</button></div>
   ${l ? listView(l) : `${rows(n, 'team') || '<p class="none">ما فيه مهام مفتوحة. اكتب أول مهمة فوق واختر مين يمسكها.</p>'}${oldBox(a.filter(t => t.state === 'done'), 'team')}`}</section>
-  <section><div class="sp"><h2>أعضاء الفريق</h2><button data-a="mem" data-k="">أضف عضو</button></div>${peopleList(crew(team))}</section>
+  <section><div class="sp"><h2>أعضاء الفريق</h2><button data-a="mem" data-k="">أضف عضو</button></div>${peopleList(crew(team).filter(p => !isTop(me()) || !isTop(p)))}</section>
   ${isTop(me()) ? `<section><h2>إدارة النادي والمشروع</h2>${peopleList(people.filter(isTop).sort((a, b) => order(a) - order(b)))}</section>` : ''}`;
 }
 const peopleList = a => `<ul class="ppl">${a.map(p => {
   const n = tasks.filter(t => t.owner === p.id && t.state !== 'done').length, can = isTop(me()) || p.role === 'member', in_ = users.some(u => u.pid === p.id && u.ok);
-  return `<li>${can ? `<button data-a="mem" data-k="${esc(p.id)}">${esc(nameOf(p))}</button>` : `<b>${esc(nameOf(p))}</b>`}<small>${ROLES[p.role]}${n ? '، ' + nTasks(n) : ''}${auth && !in_ ? '، ما سجّل دخوله' : ''}</small></li>`;
+  return `<li>${can ? `<button data-a="mem" data-k="${esc(p.id)}">${esc(nameOf(p))}</button>` : `<b>${esc(nameOf(p))}</b>`}${fireTag(streak(p.id))}<small>${ROLES[p.role]}${n ? '، ' + nTasks(n) : ''}${auth && !in_ ? '، ما سجّل دخوله' : ''}</small></li>`;
 }).join('')}</ul>`;
 
 // ---------- الجداول (المتحدثون، الموردون...) ----------
@@ -575,8 +628,10 @@ function render() {
   if (view === 'all') html('v-all', vAll());
   if (view === 'mine') html('v-mine', vMine());
   if (view === 'cal') html('v-cal', vCal());
+  if (view === 'race') html('v-race', vRace());
   if (view === 'teams') { html('t-top', vTeamsTop()); html('t-add', addForm()); html('t-main', vTeamsMain()) }
   if (dlg?.kind === 'detail' && $('dlg').open) T(dlg.id) ? detail(dlg.id) : shut();
+  cheer();
 }
 
 // ---------- النوافذ ----------
@@ -658,7 +713,7 @@ async function setState(t, s, extra = {}) {
 }
 const undoDrop = async (path, d, m) => { if (await drop(path)) { shut(); toast(m, () => put(path, bare(d))) } };
 const ACT = {
-  shut, open: (b, t) => t && detail(t.id), rep(b) { ls.set('rep', b.dataset.k && repDay()); render() },
+  shut, torace() { if ($('dlg').open) shut(); location.hash = 'race' }, open: (b, t) => t && detail(t.id), rep(b) { ls.set('rep', b.dataset.k && repDay()); render() },
   pick(b) { pick = b.dataset.k; render() }, team(b) { team = b.dataset.k; listId = ''; ls.set('team', team); render() },
   goteam(b) { team = b.dataset.k; listId = ''; ls.set('team', team); location.hash = 'teams' },
   list(b) { listId = b.dataset.k; render() }, finish: (b, t) => handin(t), okay: (b, t) => setState(t, 'done', {back: ''}),
@@ -685,7 +740,7 @@ const ACT = {
     const go = f => save(() => Promise.all(F.map(x => store.update('items/' + x.id, {owner: f(x)}))));
     if (await go(x => to[x.id])) toast('توزعت الأسماء.', () => go(() => ''));
   },
-  event: () => show({kind: 'event'}, `<form id="ef">${top_('المعرض')}<label class="f">الاسم<input id="e-n" required maxlength="60" value="${esc(set.name || NAME)}"></label><div class="two"><label class="f">أول يوم<input id="e-d" type="date" required value="${esc(set.date)}"></label><label class="f">آخر يوم<input id="e-e" type="date" value="${esc(set.end)}"></label></div><button class="go">احفظ</button></form>`),
+  event: () => show({kind: 'event'}, `<form id="ef">${top_('المعرض')}<label class="f">الاسم<input id="e-n" required maxlength="60" value="${esc(set.name || NAME)}"></label><div class="two"><label class="f">أول يوم<input id="e-d" type="date" required value="${esc(set.date)}"></label><label class="f">آخر يوم<input id="e-e" type="date" value="${esc(set.end)}"></label></div><label class="f">كم نجمة توصّل للكأس؟<select id="e-g">${opts([3, 4, 5, 6, 7, 8, 9, 10].map(n => [String(n), nStars(n)]), String(goal()))}</select></label><button class="go">احفظ</button></form>`),
   login, out() { if ($('dlg').open) shut(); auth ? auth.signOut() : toast('في المعاينة ما فيه حساب تطلع منه.') },
   who() { const m = me(); show({kind: 'who'}, `<form>${top_(esc(nameOf(m)))}<p>${ROLES[m.role]}${TEAMS[m.team] ? '، فريق ' + TEAMS[m.team] : ''}</p><div class="btns"><button type="button" data-a="out">تسجيل خروج</button></div></form>`) },
   reset() { ls.set('rwad-demo', ''); location.reload() },
@@ -711,11 +766,11 @@ const SUBMIT = {
     const t = T(dlg.id), l = $('h-l').value.trim(), x = {work: l, workNote: $('h-n').value.trim(), back: ''};
     if (l && !link(l)) { $('h-e').textContent = 'الرابط لازم يبدأ بـ https'; return }
     if (boss(t.team)) { shut(); return setState(t, 'done', x) }
-    if (await patch('tasks/' + t.id, {...x, state: 'review', sentAt: Date.now()})) { shut(); toast('وصلت لمدير الفريق، وتنتظر اعتماده.') }
+    if (await patch('tasks/' + t.id, {...x, state: 'review', sentAt: t.sentAt || Date.now()})) { shut(); toast('وصلت لمدير الفريق، وتنتظر اعتماده.') }
   },
   async bf() { const t = T(dlg.id), n = $('b-n').value.trim(); if (n && await patch('tasks/' + t.id, {state: 'todo', back: n})) { shut(); toast('رجعت إلى ' + own(t) + '.') } },
   async mf() { const id = dlg.id, v = {name: $('m-n').value.trim()}; if ($('m-r')) { v.team = $('m-k').value; v.role = $('m-r').value } if (v.name && await (id ? patch('people/' + id, v) : put('people/' + uid(), {team, role: 'member', n: Date.now(), ...v}))) shut() },
-  async ef() { if (await patch('settings/main', {name: $('e-n').value.trim(), date: $('e-d').value, end: $('e-e').value || $('e-d').value})) shut() },
+  async ef() { if (await patch('settings/main', {name: $('e-n').value.trim(), date: $('e-d').value, end: $('e-e').value || $('e-d').value, goal: +$('e-g').value})) shut() },
   async pf() {
     let l = lists.find(x => x.id === dlg.id); const text = $('p-n').value;
     if (!l) { l = {id: 'l' + uid(), title: $('p-t').value.trim(), team, at: Date.now()}; if (!l.title || !await put('lists/' + l.id, bare(l))) return; listId = l.id }
@@ -787,7 +842,7 @@ function enter(id) {
   subs.push(store.on('settings/main', d => { set = d || {}; got.settings = 1; go(); if (live) render() }, off), store.on('people', a => { people = a; got.people = 1; go() }, off),
     store.on('users/' + id, d => { if (!live) users = d ? [{...d, id}] : []; got.me = 1; go() }, off));
 }
-function leave() { subs.forEach(f => f()); subs = []; live = false; people = []; users = []; tasks = []; lists = []; items = []; set = {}; got = {}; meUid = null; listId = ''; calTeam = ''; if ($('dlg').open) shut(); ['v-all', 'v-mine', 'v-cal', 't-top', 't-add', 't-main', 'tabs'].forEach(i => html(i, '')) }
+function leave() { subs.forEach(f => f()); subs = []; live = false; people = []; users = []; tasks = []; lists = []; items = []; set = {}; got = {}; meUid = null; listId = ''; calTeam = ''; if ($('dlg').open) shut(); ['v-all', 'v-mine', 'v-cal', 'v-race', 't-top', 't-add', 't-main', 'tabs'].forEach(i => html(i, '')) }
 
 // ---------- المعاينة: كل شي في متصفحك ----------
 function demo() {
