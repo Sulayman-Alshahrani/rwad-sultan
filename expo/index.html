@@ -357,7 +357,9 @@ const own = t => nameOf(P(t.owner)) || 'بدون مسؤول';
 const leadOf = k => people.find(p => p.team === k && p.role === 'dir');
 const order = p => [...TOPS, 'dir', 'member'].indexOf(p.role);
 const crew = k => people.filter(p => p.team === k).sort((a, b) => order(a) - order(b) || (a.n || 0) - (b.n || 0));
-const pending = () => users.filter(u => !u.ok && P(u.pid)).filter(u => isTop(me()) || (P(u.pid).role === 'member' && boss(P(u.pid).team)));
+// القبول لرئيس النادي، ومدير الفريق يقبل أعضاء فريقه بس
+const canAccept = p => me()?.role === 'pres' || (me()?.role === 'dir' && p.role === 'member' && p.team === me().team);
+const pending = () => users.filter(u => !u.ok && P(u.pid) && canAccept(P(u.pid)));
 
 const time = t => { const n = new Date(t.due).getTime(); return isNaN(n) ? Infinity : n };
 const byDue = (a, b) => time(a) - time(b);
@@ -778,7 +780,7 @@ const SUBMIT = {
   },
   async nf() { const v = {note: $('n-n').value.trim()}; if ($('n-t')) { v.name = $('n-t').value.trim(); v.tag = $('n-g').value; v.desc = $('n-d').value.trim(); if (!v.name) return } if (await patch('items/' + dlg.id, v)) shut() },
   async gf() { if (await patch('lists/' + dlg.id, {title: $('g-t').value.trim()})) shut() },
-  jf: () => { const pid = $('j-p').value; if (!pid) { $('j-e').textContent = 'اختر اسمك من القائمة.'; return } return put('users/' + meUid, {pid, email: auth?.currentUser.email || '', ok: false, at: Date.now()}) },
+  jf: () => { const pid = $('j-p').value; if (!pid) { $('j-e').textContent = 'اختر اسمك من القائمة.'; return } return join({pid, email: auth?.currentUser.email || '', at: Date.now()}) },
   sf: setup,
 };
 document.addEventListener('submit', async e => {
@@ -800,8 +802,8 @@ addEventListener('hashchange', () => { render(); scrollTo(0, Math.min(scrollY, $
 const gate = h => { $('gate').hidden = h === null; $('app').inert = h !== null; if (h !== null) html('gc', h) };
 const LOGIN = '<h2>ادخل بإيميلك الجامعي</h2><p>بتفتح لك صفحة قوقل الرسمية، وكلمة مرورك ما تمر على موقعنا.</p><button class="go" data-a="login">ادخل بحساب الجامعة</button><p class="red" id="lerr"></p>';
 const OUT = '<button type="button" class="txt" data-a="out">ادخل بحساب ثاني</button>';
-const joinF = () => `<form id="jf"><h2>مين أنت؟</h2><p>اختر اسمك، ويوصل طلبك لمدير فريقك يأكده.</p><label class="f">اسمك<select id="j-p" data-nosearch>${opts([['', 'اختر اسمك'], ...[...TK, 'mgmt'].flatMap(k => crew(k).map(p => [p.id, nameOf(p), p.role === 'member' ? '' : ROLES[p.role], TEAMS[k] ? 'فريق ' + TEAMS[k] : 'إدارة النادي']))], '')}</select></label><p class="red" id="j-e"></p><button class="go">أرسل الطلب</button>${OUT}</form>`;
-const waitF = () => { const p = P(account().pid); return `<h2>وصل طلبك يا ${esc(first(p.name))}</h2><p>بانتظار ${p.role === 'member' && leadOf(p.team) ? esc(leadOf(p.team).name) : 'مدير المشروع'} يأكد إنه أنت. الصفحة بتفتح لك لحالها أول ما يقبلك.</p>${OUT}` };
+const joinF = () => `<form id="jf"><h2>مين أنت؟</h2><p>اختر اسمك، وأول ما ينقبل طلبك تفتح لك صفحتك.</p><label class="f">اسمك<select id="j-p" data-nosearch>${opts([['', 'اختر اسمك'], ...[...TK, 'mgmt'].flatMap(k => crew(k).map(p => [p.id, nameOf(p), p.role === 'member' ? '' : ROLES[p.role], TEAMS[k] ? 'فريق ' + TEAMS[k] : 'إدارة النادي']))], '')}</select></label><p class="red" id="j-e"></p><button class="go">أرسل الطلب</button>${OUT}</form>`;
+const waitF = () => { const p = P(account().pid); return `<h2>وصل طلبك يا ${esc(first(p.name))}</h2><p>بانتظار ${p.role === 'member' && leadOf(p.team) ? esc(leadOf(p.team).name) : esc(nameOf(people.find(x => x.role === 'pres')) || 'رئيس النادي')} يأكد إنه أنت. الصفحة بتفتح لك لحالها أول ما يقبلك.</p>${OUT}` };
 const setupF = () => `<form id="sf"><h2>تجهيز الموقع أول مرة</h2><p>هذي الخطوة لصاحب المشروع بس. الصق ملف الأعضاء، واختر اسمك.</p><label class="f">ملف الأعضاء<textarea id="s-p" rows="6" dir="auto" required placeholder="الاسم، الفريق، الدور"></textarea></label><label class="f">اسمك مثل ما هو مكتوب في الملف<input id="s-n" required></label><p class="red" id="s-e"></p><button class="go">جهّز الموقع</button>${OUT}</form>`;
 // كل سطر: الاسم، الفريق، الدور، والاسم اللي يطلع في الموقع إذا كان مختلف
 function parsePeople(text) {
@@ -817,6 +819,11 @@ async function setup() {
     await seedMain();
   });
   if (!ok) $('s-e').textContent = 'ما انحفظ. التجهيز يشتغل للإيميل المكتوب في قواعد الحماية بس.';
+}
+// صاحب الموقع (إيميله في قواعد الحماية) يدخل على طول إذا اختار اسم الرئيس، والباقين ينتظرون القبول
+async function join(d) {
+  if (auth && P(d.pid)?.role === 'pres') { try { await store.set('users/' + meUid, {...d, ok: true}); return } catch {} }
+  return put('users/' + meUid, {...d, ok: false});
 }
 const seedMain = async () => { for (const [i, [id, title]] of FIRST_LISTS.entries()) await store.set('lists/' + id, {title, team: 'pm', at: i + 1}); await store.set('settings/main', FIRST) };
 async function login() {
