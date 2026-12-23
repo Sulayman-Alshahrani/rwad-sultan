@@ -1,5 +1,5 @@
 // يحفظ ملفات الموقع في الجوال عشان يفتح على طول، ويجيب الجديد في الخلفية للفتحة الجاية
-const BOX = 'rwad-8fc8ce55', FILES = ['./', 'config.js', 'fb-13.5.1.js', 'app.webmanifest', 'tab.png'];
+const BOX = 'rwad-e35b3a8a', FILES = ['./', 'config.js', 'fb-13.5.1.js', 'app.webmanifest', 'tab.png'];
 const grab = u => fetch(u, {cache: 'no-cache'});
 self.addEventListener('install', e => e.waitUntil(caches.open(BOX).then(c => Promise.all(FILES.map(async f => { const r = await grab(f); if (!r.ok) throw r.status; await c.put(f, r) }))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('rwad-') && x !== BOX).map(x => caches.delete(x)))).then(() => self.clients.claim())));
