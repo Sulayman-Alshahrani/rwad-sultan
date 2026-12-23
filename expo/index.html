@@ -29,6 +29,7 @@ button,input,select,textarea,.btn{font:500 16px/1.4 var(--body);color:inherit;mi
 button,.btn{font-family:var(--head);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center}
 button:hover,.btn:hover{border-color:var(--navy)}
 input,select,textarea{width:100%}input[type=date],input[type=time]{-webkit-appearance:none;appearance:none}::-webkit-date-and-time-value{text-align:start}textarea{line-height:1.6;resize:vertical}
+input:not([type=date],[type=time],[type=checkbox],[type=radio]){line-height:36px;padding-block:0 7px}
 .go,.btn.go{background:var(--orange);border-color:var(--orange);color:var(--navy)}.go:hover{background:#ff9636;border-color:#ff9636}
 .txt{border:0;background:none;padding:0 2px;text-decoration:underline;text-underline-offset:5px;text-align:start;justify-content:start}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}.go:focus-visible{outline-color:var(--navy)}
@@ -137,11 +138,10 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12p
 #gate{position:fixed;inset:0;z-index:20;overflow:auto;background:var(--navy);display:grid;place-items:center;padding:24px 16px}
 #gate>div{width:min(480px,100%);display:grid;gap:18px;justify-items:center;color:#fff}#gate .mark{height:min(230px,30vh)}#gate h1{font-size:32px;margin:0;text-align:center}
 #gc{width:100%;background:#fff;color:var(--navy);border-radius:24px;padding:24px;display:grid;gap:12px}#gc form{display:grid;gap:12px}#gc>.go,#gc form>.go{min-height:54px;font-size:18px}
-.names{max-height:290px;overflow:auto;border:1.5px solid var(--line);border-radius:14px}.names label{display:flex;gap:12px;align-items:center;padding:10px 14px;cursor:pointer;font:600 17px var(--head)}.names label+label{border-top:1.5px solid var(--mint)}.names small{margin-inline-start:auto;color:var(--dim);font-family:var(--body);font-weight:400}.names label:has(:checked){background:var(--mint)}.names label:has(:checked) small{color:inherit}
 
 @media(max-width:899px){.teams{grid-template-columns:1fr 1fr}.add .g{grid-template-columns:1fr 1fr}.add .big{grid-column:1/-1}.add .go{grid-column:1/-1;order:9}}
 @media(max-width:699px){
-body{font-size:16px}h2{font-size:24px}#demo .w{flex-wrap:nowrap}#demo label{white-space:nowrap}#demo .pick{flex:1;width:auto}#demo .txt{white-space:nowrap}header .w{grid-template-columns:minmax(0,1fr);min-height:0}h1{font-size:33px}.say{padding-block:14px 66px;position:relative;z-index:1}.set{position:absolute;inset-inline-end:-4px;bottom:0;width:min(146px,39%);margin:0 0 10px}.dune{height:72px}.front{height:24px}.lgo{height:42px}#gate{padding:16px;place-items:start center}#gate>div{gap:12px}#gate .mark{height:min(130px,17vh)}#gate h1{font-size:25px}#gc{padding:20px 18px}.names{max-height:max(180px,38vh)}.hi .art{height:70px}.teams .art{height:80px}
+body{font-size:16px}h2{font-size:24px}#demo .w{flex-wrap:nowrap}#demo label{white-space:nowrap}#demo .pick{flex:1;width:auto}#demo .txt{white-space:nowrap}header .w{grid-template-columns:minmax(0,1fr);min-height:0}h1{font-size:33px}.say{padding-block:14px 66px;position:relative;z-index:1}.set{position:absolute;inset-inline-end:-4px;bottom:0;width:min(146px,39%);margin:0 0 10px}.dune{height:72px}.front{height:24px}.lgo{height:42px}#gate{padding:16px;place-items:start center}#gate>div{gap:12px}#gate .mark{height:min(130px,17vh)}#gate h1{font-size:25px}#gc{padding:20px 18px}.hi .art{height:70px}.teams .art{height:80px}
 #tabs{justify-content:space-between}#tabs a{font-size:18px}main{padding-top:22px}
 .t{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}.due{text-align:end;max-width:44vw}.act{grid-column:1/-1;justify-content:start}.items .t{grid-template-columns:1fr 1fr}.items .what{grid-column:1/-1}
 .teams button{padding:14px}.teams b{font-size:18px}
@@ -286,7 +286,7 @@ function place() {
 function openMenu(b) {
   const s = b.previousElementSibling, O = [...s.options], el = document.createElement('div'); let g = '';
   closeMenu(); el.className = 'menu'; el.popover = 'manual';
-  el.innerHTML = (O.length > 12 ? '<input type="search" placeholder="ابحث" aria-label="ابحث في القائمة">' : '') + '<ul role="listbox">' + O.map((o, i) => {
+  el.innerHTML = (O.length > 12 && !('nosearch' in s.dataset) ? '<input type="search" placeholder="ابحث" aria-label="ابحث في القائمة">' : '') + '<ul role="listbox">' + O.map((o, i) => {
     const t = o.dataset.g && o.dataset.g !== g ? `<li class="gt" role="presentation">${esc(g = o.dataset.g)}</li>` : '';
     return `${t}<li role="option" tabindex="-1" data-n="${i}" aria-selected="${o.selected}"><span>${esc(o.textContent)}</span>${o.dataset.s ? `<small>${esc(o.dataset.s)}</small>` : ''}</li>`;
   }).join('') + '</ul>';
@@ -724,14 +724,14 @@ const SUBMIT = {
   },
   async nf() { const v = {note: $('n-n').value.trim()}; if ($('n-t')) { v.name = $('n-t').value.trim(); v.tag = $('n-g').value; v.desc = $('n-d').value.trim(); if (!v.name) return } if (await patch('items/' + dlg.id, v)) shut() },
   async gf() { if (await patch('lists/' + dlg.id, {title: $('g-t').value.trim()})) shut() },
-  jf: () => { const pid = checked('j-p')[0]; if (!pid) { $('j-e').textContent = 'اختر اسمك من القائمة.'; return } return put('users/' + meUid, {pid, email: auth?.currentUser.email || '', ok: false, at: Date.now()}) },
+  jf: () => { const pid = $('j-p').value; if (!pid) { $('j-e').textContent = 'اختر اسمك من القائمة.'; return } return put('users/' + meUid, {pid, email: auth?.currentUser.email || '', ok: false, at: Date.now()}) },
   sf: setup,
 };
 document.addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target, b = f.querySelector('button.go'); if (b?.disabled) return; if (b) b.disabled = true;
   try { await SUBMIT[f.id]?.(f) } finally { if (b) b.disabled = false }
 });
-document.addEventListener('input', e => { if (e.target.closest('#ml')) mailSync(); if (e.target.closest('#tf')) warn(); if (e.target.id === 'j-q') joinFilter() });
+document.addEventListener('input', e => { if (e.target.closest('#ml')) mailSync(); if (e.target.closest('#tf')) warn() });
 document.addEventListener('change', e => {
   const x = e.target, i = x.closest('[data-i]')?.dataset.i;
   if (x.dataset.f && i) { const v = x.value; patch('items/' + i, {[x.dataset.f]: v}).then(ok => { if (ok && x.dataset.f === 'owner' && v) toast('صار على ' + nameOf(P(v)) + '.'); if (!ok) { $('v-' + view)._h = $('t-main')._h = ''; render() } }) }
@@ -746,8 +746,7 @@ addEventListener('hashchange', () => { render(); scrollTo(0, Math.min(scrollY, $
 const gate = h => { $('gate').hidden = h === null; $('app').inert = h !== null; if (h !== null) html('gc', h) };
 const LOGIN = '<h2>ادخل بإيميلك الجامعي</h2><p>بتفتح لك صفحة قوقل الرسمية، وكلمة مرورك ما تمر على موقعنا.</p><button class="go" data-a="login">ادخل بحساب الجامعة</button><p class="red" id="lerr"></p>';
 const OUT = '<button type="button" class="txt" data-a="out">ادخل بحساب ثاني</button>';
-const joinF = () => `<form id="jf"><h2>مين أنت؟</h2><p>اختر اسمك، ويوصل طلبك لمدير فريقك يأكده.</p><input id="j-q" type="search" placeholder="ابحث عن اسمك" aria-label="ابحث عن اسمك"><div class="names">${[...TK, 'mgmt'].map(k => crew(k).map(p => `<label><input type="radio" name="j-p" value="${esc(p.id)}"><span>${esc(nameOf(p))}</span><small>${TEAMS[k] || 'إدارة النادي'}</small></label>`).join('')).join('')}</div><p class="red" id="j-e"></p><button class="go">أرسل الطلب</button>${OUT}</form>`;
-const joinFilter = () => { const q = plain($('j-q').value.trim()); document.querySelectorAll('.names label').forEach(l => l.hidden = !plain(l.textContent).includes(q)) };
+const joinF = () => `<form id="jf"><h2>مين أنت؟</h2><p>اختر اسمك، ويوصل طلبك لمدير فريقك يأكده.</p><label class="f">اسمك<select id="j-p" data-nosearch>${opts([['', 'اختر اسمك'], ...[...TK, 'mgmt'].flatMap(k => crew(k).map(p => [p.id, nameOf(p), p.role === 'member' ? '' : ROLES[p.role], TEAMS[k] ? 'فريق ' + TEAMS[k] : 'إدارة النادي']))], '')}</select></label><p class="red" id="j-e"></p><button class="go">أرسل الطلب</button>${OUT}</form>`;
 const waitF = () => { const p = P(account().pid); return `<h2>وصل طلبك يا ${esc(first(p.name))}</h2><p>بانتظار ${p.role === 'member' && leadOf(p.team) ? esc(leadOf(p.team).name) : 'مدير المشروع'} يأكد إنه أنت. الصفحة بتفتح لك لحالها أول ما يقبلك.</p>${OUT}` };
 const setupF = () => `<form id="sf"><h2>تجهيز الموقع أول مرة</h2><p>هذي الخطوة لصاحب المشروع بس. الصق ملف الأعضاء، واختر اسمك.</p><label class="f">ملف الأعضاء<textarea id="s-p" rows="6" dir="auto" required placeholder="الاسم، الفريق، الدور"></textarea></label><label class="f">اسمك مثل ما هو مكتوب في الملف<input id="s-n" required></label><p class="red" id="s-e"></p><button class="go">جهّز الموقع</button>${OUT}</form>`;
 // كل سطر: الاسم، الفريق، الدور، والاسم اللي يطلع في الموقع إذا كان مختلف
