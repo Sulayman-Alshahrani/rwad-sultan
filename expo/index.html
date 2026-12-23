@@ -127,7 +127,7 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;flex:
 .trk{padding:0 14px 0 30px}.ln{position:relative;height:66px}.ln::before,.ln>i{content:"";position:absolute;bottom:13px;height:6px;border-radius:9px;inset-inline-start:0}.ln::before{width:100%;background:#eadfcb}.ln>i{background:var(--navy);transition:width .8s}
 .st{position:absolute;bottom:3px;width:26px;height:26px;margin-inline-start:-13px;fill:#fff;stroke:#d5c6a8;stroke-width:1.8;stroke-linejoin:round}.st.on{fill:var(--yellow);stroke:var(--navy)}
 .ln .cup{position:absolute;bottom:8px;inset-inline-end:-24px;width:42px;height:46px;--cu:#e3d5ba;--cs:#fff}.won .cup{--cu:var(--orange);--cs:#fff1d8}
-.rr{position:absolute;bottom:18px;width:42px;height:46px;margin-inline-start:-21px;transition:inset-inline-start .8s}.run{width:42px;height:46px;display:block}.rr .flame{position:absolute;inset-inline-start:-11px;bottom:4px;width:19px;height:25px;rotate:38deg;z-index:-1}.rr{isolation:isolate}.me .run{animation:hop .5s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-4px)}}
+.rr{position:absolute;bottom:18px;width:42px;height:46px;margin-inline-start:-21px;transition:inset-inline-start .8s}.run{width:42px;height:46px;display:block}.me .run{animation:hop .5s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-4px)}}
 .rn small{transform:translateY(-3px)}.card .flame{overflow:visible}.card .flame path:first-child{stroke:#fff9ef;stroke-width:7;paint-order:stroke}.card .fire{font-size:22px;gap:8px}
 .mf{color:inherit;text-decoration:none;gap:10px;font:600 17px/1.4 var(--head);margin-top:4px}
 .mf>span:last-child{text-decoration:underline;text-underline-offset:5px}
@@ -503,6 +503,8 @@ const STAR = '<path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.7 5.9 21l1.2-6.8-
 const CUP = '<svg class="cup" viewBox="0 0 60 64" aria-hidden="true"><path d="M15 12H5c0 12 5 18 13 19M45 12h10c0 12-5 18-13 19" fill="none" stroke="var(--cu)" stroke-width="5" stroke-linecap="round"/><path d="M13 5h34v14c0 13-8 20-17 20s-17-7-17-20z" fill="var(--cu)"/><path d="M26 38h8v10h-8zM17 48h26v11H17z" fill="var(--cu)"/><g transform="translate(20 9) scale(.84)" fill="var(--cs)">' + STAR + '</g></svg>';
 // شخصية البرتقالة من عرض الفريق، وبصمة روّاد عليها
 const RUN = '<svg class="run" viewBox="0 0 56 62" aria-hidden="true"><g fill="none" stroke="#013047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path class="l1" d="M23 40l-8 7-8-2"/><path class="l2" d="M33 40l5 9 9 6"/><path d="M10 26L3 32M46 25l7-6"/></g><circle cx="28" cy="24" r="19" fill="#f6851f"/><g fill="none" stroke="#fff1d8" stroke-width="2.6" stroke-linecap="round"><path d="M16 27a12 12 0 0112-14M34 14a12 12 0 016 11M21 28a7 7 0 0114-4M35 30a7 7 0 01-3 4M27 24v8"/></g></svg>';
+// اللي وصل الكأس يوقف ويرفع يدينه، ما يكمل ركض
+const WON = RUN.replace('M23 40l-8 7-8-2', 'M22 41l-2 12-6 1').replace('M33 40l5 9 9 6', 'M34 41l2 12 6 1').replace('M10 26L3 32M46 25l7-6', 'M11 17L3 7M45 17l8-10');
 const fireTag = s => s.fire ? `<span class="fire" title="${s.soon ? 'عنده تسليم قريب' : 'ستريك'}">${FLAME}<b>${ar(s.fire)}</b>${s.soon ? GLASS : ''}</span>` : '';
 function vRace() {
   const m = me(), A = people.map(p => ({p, ...streak(p.id)})).sort((a, b) => b.part - a.part || b.n - a.n || b.fire - a.fire || (a.won ? a.at - b.at : 0) || !!b.all - !!a.all || (b.p.id === m.id) - (a.p.id === m.id) || TK.indexOf(a.p.team) - TK.indexOf(b.p.team) || order(a.p) - order(b.p));
@@ -511,7 +513,7 @@ function vRace() {
     <p class="rl">${FLAME}<span>سلّم قبل الموعد وتكبر نارك. تتأخر؟ تنطفي وتبدأ من جديد.</span></p><p class="rl">${GLASS}<span>الساعة الرملية يعني عليك تسليم اليوم أو بكرة، الحق على نارك.</span></p></div>${CUP}</section>
   <ul class="race">${A.map(x => { const S = Math.min(x.all, 8);
     return `<li class="${x.p.id === m.id ? 'me ' : ''}${x.won ? 'won' : ''}"><div class="rn"><b>${esc(nameOf(x.p))}</b>${fireTag(x)}<small>${x.all ? `${ar(x.n)} من ${ar(x.all)}` : 'بدون مهام للحين'}</small></div>
-    <div class="trk"><div class="ln"><i style="width:${x.part * 100}%"></i>${Array.from({length: Math.max(0, S - 1)}, (_, i) => `<svg class="st${(i + 1) / S <= x.part + 1e-9 ? ' on' : ''}" viewBox="0 0 24 24" aria-hidden="true" style="inset-inline-start:${(i + 1) / S * 100}%">${STAR}</svg>`).join('')}<span class="rr" style="inset-inline-start:${x.won ? 'calc(100% - 46px)' : `min(${x.part * 100}%, 100% - 46px)`}">${RUN}${x.fire ? FLAME : ''}</span>${CUP}</div></div></li>` }).join('')}</ul>`;
+    <div class="trk"><div class="ln"><i style="width:${x.part * 100}%"></i>${Array.from({length: Math.max(0, S - 1)}, (_, i) => `<svg class="st${(i + 1) / S <= x.part + 1e-9 ? ' on' : ''}" viewBox="0 0 24 24" aria-hidden="true" style="inset-inline-start:${(i + 1) / S * 100}%">${STAR}</svg>`).join('')}<span class="rr" style="inset-inline-start:${x.won ? 'calc(100% - 46px)' : `min(${x.part * 100}%, 100% - 46px)`}">${x.won ? WON : RUN}</span>${CUP}</div></div></li>` }).join('')}</ul>`;
 }
 // أول ما تنعتمد لك مهمة، تطلع لك النار
 function cheer() {
