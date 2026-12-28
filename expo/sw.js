@@ -10,7 +10,11 @@ self.addEventListener('fetch', e => {
   if (!FILES.includes(key)) return;
   const old = caches.open(BOX).then(c => c.match(key));
   if (key === 'fb-13.5.1-push.js') return e.respondWith(old.then(r => r || fetch(q)));
-  const fresh = grab(key).then(async r => { if (r.ok) await (await caches.open(BOX)).put(key, r.clone()); return r });
+  const fresh = grab(key).then(async r => {
+    // العنوان انتقل: ما نحفظ الجواب المحوّل لأنه يعطّل الفتح، ونودي الصفحة للعنوان الجديد
+    if (r.redirected && new URL(r.url).origin !== self.location.origin) { if (key === './') { const c = await self.clients.get(e.resultingClientId || e.clientId); if (c) await c.navigate(r.url).catch(() => {}) } return r }
+    if (r.ok) await (await caches.open(BOX)).put(key, r.clone()); return r;
+  });
   e.waitUntil(fresh.catch(() => {}));
   e.respondWith(old.then(r => r || fresh));
 });
