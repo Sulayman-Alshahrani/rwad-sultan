@@ -3,6 +3,7 @@ window.RWAD_CONFIG = {
   apiKey: "AIzaSyCR7OGLuGBgJz614VF0WEhAkXpxCOjDds4",
   authDomain: "rwad-expo-2027.firebaseapp.com",
   projectId: "rwad-expo-2027",
+  messagingSenderId: "586082828059",
   appId: "1:586082828059:web:ea6b1450003950827e9dbe",
   // الإشعارات: رابط المرسل (سكربت في حساب صاحب المشروع)، ومفتاح الإشعارات العام
   ping: "https://script.google.com/macros/s/AKfycby2SxRcJLIlKZaTPMDfSHnhM3jWfQ_nMsO29Fc649umulIY7Z7ZOPbnFxvElBZuI40/exec",
