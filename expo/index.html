@@ -58,7 +58,7 @@ h1{font:800 clamp(31px,4.2vw,48px)/1.15 var(--head);margin:12px 0 8px;text-wrap:
 main{padding-block:30px 90px;min-height:50vh}
 main>div,#v-teams>div{display:grid;gap:34px}main>div[hidden]{display:none}#v-teams>div:empty{display:none}
 section{display:grid;gap:14px}.grp{display:grid;gap:8px}
-.how{margin:0;padding-inline-start:22px;display:grid;gap:8px}#bell{margin-bottom:16px}.bar{background:#fff;border-radius:14px;padding:12px 18px}
+#homef>.go{width:100%;min-height:54px;font-size:18px}.steps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}.steps li{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:center;line-height:1.45}.steps svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.steps small{display:block;text-align:right;font-size:14px;opacity:.7}#bell{margin-bottom:16px}.bar{background:#fff;border-radius:14px;padding:12px 18px}
 .none{padding:22px 20px;background:#fff;border-radius:16px;color:var(--dim)}
 
 /* أيقونات الفرق: لون واحد، والشكل يفرّق بينها */
@@ -760,7 +760,7 @@ const ACT = {
     b.disabled = false; if (dlg?.kind === 'who') shut(); bell();
   },
   later() { ls.set('rwad-bell', String(Date.now())); bell() },
-  homehelp: () => show({kind: 'home'}, `<form>${top_('الموقع في الشاشة الرئيسية')}<ol class="how"><li>افتح الموقع في سفاري، واضغط زر المشاركة.</li><li>اختر Add to Home Screen، وخلّ Open as Web App شغّال.</li><li>افتحه من الأيقونة الجديدة وسجّل دخولك.</li><li>اضغط «فعّل الإشعارات»، ثم Allow.</li></ol><p class="dim">إذا عندك أيقونة قديمة للموقع، احذفها أول.</p></form>`),
+  homehelp: () => show({kind: 'home'}, `<form>${top_('حطه في شاشة جوالك')}${homeF()}</form>`), install, skiphome() { ls.set('rwad-home', '1'); gate(LOGIN) },
   login, async out() {
     if ($('dlg').open) shut(); if (!auth) return ACT.home();
     const id = ls.get('rwad-push'); ls.set('rwad-push', ''); pushOn = false;
@@ -855,6 +855,21 @@ const lift = async () => { if (lifted) return; lifted = true; await drawn; const
 const gate = h => { lift();  $('gate').hidden = h === null; $('app').inert = h !== null; if (h !== null) html('gc', h) };
 const WAIT = '<p id="wait" role="status">نفتح لك صفحتك</p>';
 const LOGIN = '<h2>ادخل بإيميلك الجامعي</h2><p>بتفتح لك صفحة قوقل الرسمية، وكلمة مرورك ما تمر على موقعنا.</p><button class="go" data-a="login">ادخل بحساب الجامعة</button><p class="red" id="lerr"></p>';
+// أول ما يفتح الرابط من الجوال: يضيف الموقع لشاشته، وبعدها يدخل من الأيقونة
+const ANDROID = /Android/.test(navigator.userAgent);
+let adder = null;
+addEventListener('beforeinstallprompt', e => { if (!ANDROID) return; e.preventDefault(); adder = e; const h = $('homef'); if (h) h.outerHTML = homeF() });
+addEventListener('appinstalled', () => { adder = null; const h = $('homef'); if (h) h.outerHTML = '<div id="homef"><p>انضاف لشاشتك. افتحه من أيقونته وادخل بحساب الجامعة.</p></div>' });
+const ico = d => `<svg viewBox="0 0 32 32" aria-hidden="true">${d}</svg>`;
+const DOTS = ico('<g fill="currentColor" stroke="none"><circle cx="7" cy="16" r="2.6"/><circle cx="16" cy="16" r="2.6"/><circle cx="25" cy="16" r="2.6"/></g>'), DOTSV = ico('<g fill="currentColor" stroke="none"><circle cx="16" cy="7" r="2.6"/><circle cx="16" cy="16" r="2.6"/><circle cx="16" cy="25" r="2.6"/></g>');
+const SHARE = ico('<path d="M11 12H8v15h16V12h-3M16 20V4m-5 5 5-5 5 5"/>'), PLUS = ico('<rect x="5" y="5" width="22" height="22" rx="6"/><path d="M16 11v10m-5-5h10"/>');
+const SWITCH = ico('<rect x="2" y="8" width="28" height="16" rx="8" fill="#f5871f" stroke="none"/><circle cx="22" cy="16" r="6" fill="#fff" stroke="none"/>'), TICK = ico('<path d="m6 17 7 7L26 9"/>');
+const steps = a => `<ol class="steps">${a.map(([i, t, en]) => `<li>${i}<span>${t}${en ? `<small dir="ltr">${en}</small>` : ''}</span></li>`).join('')}</ol>`;
+const homeF = () => `<div id="homef">${IOS ? steps([[DOTS, 'اضغط النقاط الثلاث، إذا كانت ظاهرة'], [SHARE, 'اختر <b>مشاركة</b>', 'Share'], [PLUS, 'انزل واختر <b>إضافة إلى الشاشة الرئيسية</b>', 'Add to Home Screen'], [SWITCH, 'خلّ <b>فتح كتطبيق ويب</b> شغّال', 'Open as Web App'], [TICK, 'اضغط <b>إضافة</b>، وافتحه من الأيقونة', 'Add']]) + '<p class="dim">لازم من سفاري، مو من داخل الواتساب. والأيقونة القديمة احذفها.</p>'
+  : adder ? '<button type="button" class="go" data-a="install">أضفه لشاشتي</button>'
+  : steps([[DOTSV, 'اضغط النقاط الثلاث فوق في كروم'], [PLUS, 'اختر <b>إضافة إلى الشاشة الرئيسية</b>', 'Add to Home screen'], [TICK, 'اضغط <b>تثبيت</b>، وافتحه من الأيقونة', 'Install']])}</div>`;
+async function install() { const a = adder; if (!a) return; adder = null; a.prompt(); if ((await a.userChoice).outcome !== 'accepted') { const h = $('homef'); if (h) h.outerHTML = homeF() } }
+const firstF = () => (IOS || ANDROID) && !app_ && !ls.get('rwad-home') ? `<h2>حطه في شاشة جوالك أول</h2><p>عشان يفتح مثل التطبيق وتوصلك إشعارات مهامك.</p>${homeF()}<button type="button" class="txt" data-a="skiphome">أكمل من المتصفح</button>` : LOGIN;
 const OUT = '<button type="button" class="txt" data-a="out">ادخل بحساب ثاني</button>';
 const joinF = () => `<form id="jf"><h2>مين أنت؟</h2><p>اختر اسمك، وأول ما ينقبل طلبك تفتح لك صفحتك.</p><label class="f">اسمك<select id="j-p" data-nosearch>${opts([['', 'اختر اسمك'], ...[...TK, 'mgmt'].flatMap(k => crew(k).map(p => [p.id, nameOf(p), p.role === 'member' ? '' : ROLES[p.role], TEAMS[k] ? 'فريق ' + TEAMS[k] : 'إدارة النادي']))], '')}</select></label><p class="red" id="j-e"></p><button class="go">أرسل الطلب</button>${OUT}</form>`;
 const waitF = () => { const p = P(account().pid); return `<h2>وصل طلبك يا ${esc(first(p.name))}</h2><p>بانتظار ${p.role === 'member' && leadOf(p.team) ? esc(leadOf(p.team).name) : esc(nameOf(people.find(x => x.role === 'pres')) || 'رئيس النادي')} يأكد إنه أنت. الصفحة بتفتح لك لحالها أول ما يقبلك.</p>${OUT}` };
@@ -983,7 +998,7 @@ async function start() {
     begun = true; ls.set(KEEP); leave();
     // الدخول السريع ما يجهّز نافذة قوقل، فاللي طلع يحتاج الصفحة من جديد
     if (!u && quick) return location.reload();
-    if (!u) { gate(LOGIN); $('lerr').textContent = asked; asked = '' }
+    if (!u) { gate(asked ? LOGIN : firstF()); if (asked) $('lerr').textContent = asked; asked = '' }
     else if (!(u.email || '').toLowerCase().endsWith('@' + DOMAIN)) { asked = 'هذا مو إيميل جامعي. اختر حسابك اللي ينتهي بـ ' + DOMAIN; auth.signOut() }
     else { if (lifted) gate(WAIT); enter(u.uid) }
   });
